@@ -1,0 +1,4 @@
+/* TailwindCSS util classes */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
