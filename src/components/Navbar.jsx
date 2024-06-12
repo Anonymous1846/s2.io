@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import resume from "../assets/resume.pdf"
+
 const Navbar = () => {
   const [showDropdown, setShowDropdown] = useState(false);
 
