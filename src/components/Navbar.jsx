@@ -1,7 +1,8 @@
 import { useState } from 'react';
 
-const Navbar = () => {
+const Navbar = ({ onComponentChange }) => {
   const [showDropdown, setShowDropdown] = useState(false);
+
 
   return (
     <div>
@@ -24,12 +25,12 @@ const Navbar = () => {
               </a>
             </li>
             <li className="mr-6">
-              <a href="#" className="text-lg font-medium text-gray-600 hover:text-gray-900">
+              <a href="#" onClick={() => onComponentChange('Terminal')} className="text-lg font-medium text-gray-600 hover:text-gray-900">
                 About
               </a>
             </li>
             <li>
-              <a href="#" className="text-lg font-medium text-gray-600 hover:text-gray-900">
+              <a href="#" onClick={() => onComponentChange('Skills')} className="text-lg font-medium text-gray-600 hover:text-gray-900">
                 Skills
               </a>
             </li>

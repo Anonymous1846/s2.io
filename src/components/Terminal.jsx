@@ -39,7 +39,7 @@ const Terminal = () => {
     <div className="w-2 h-2 rounded-full bg-yellow-500 mr-1"></div>
     <div className="w-2 h-2 rounded-full bg-white mr-1"></div>
   </div>
-  <hr />
+  <hr className='pb-2'/>
   {INTRO}
 </motion.p>
           </div>
