@@ -3,6 +3,8 @@ import Footer from "./components/Footer";
 import Terminal from "./components/Terminal";
 import Project from './components/Projects'
 import Skills from "./components/Skills";
+import Contact from './components/Contact'
+
 import { useState } from "react";
 const App = () => {
   const [currentComponent, setCurrentComponent] = useState('Terminal');
@@ -18,6 +20,9 @@ const App = () => {
       break;
     case 'Skills':
       componentToRender = <Skills />;
+      break;
+    case 'Contact':
+      componentToRender = <Contact/>
       break;
     default:
       componentToRender = <Terminal />;

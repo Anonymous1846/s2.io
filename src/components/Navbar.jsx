@@ -20,7 +20,7 @@ const Navbar = ({ onComponentChange }) => {
               </a>
             </li>
             <li className="mr-6">
-              <a href="#" className="text-lg font-medium text-gray-600 hover:text-gray-900">
+              <a href="#" onClick={() => onComponentChange('Contact')} className="text-lg font-medium text-gray-600 hover:text-gray-900">
                 Contact
               </a>
             </li>
