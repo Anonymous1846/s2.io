@@ -1,12 +1,17 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 
 const Navbar = ({ onComponentChange }) => {
   const [showDropdown, setShowDropdown] = useState(false);
 
-
   return (
     <div>
-      <nav className="mb-20 flex items-center justify-between py-4 md:px-10 lg:px-20">
+      <motion.nav
+        initial={{ y: -100, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 1.0, ease: 'easeInOut' }}
+        className="mb-20 flex items-center justify-between py-4 md:px-10 lg:px-20"
+      >
         <div className="flex flex-shrink-0 items-center">
           <h1 className="text-2xl font-bold text-white">
             S2IO
@@ -51,7 +56,12 @@ const Navbar = ({ onComponentChange }) => {
             </svg>
           </button>
           {showDropdown && (
-            <ul className="absolute top-12 right-0 w-40 bg-white shadow-md py-2">
+            <motion.ul
+              initial={{ y: -100, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ duration: 0.5, ease: 'easeInOut' }}
+              className="absolute top-12 right-0 w-40 bg-white shadow-md py-2"
+            >
               <li className="px-4 py-2 hover:bg-gray-100">
                 <a href="#" className="text-lg font-medium text-gray-600 hover:text-gray-900">
                   Resume
@@ -77,10 +87,10 @@ const Navbar = ({ onComponentChange }) => {
                   Skills
                 </a>
               </li>
-            </ul>
+            </motion.ul>
           )}
         </div>
-      </nav>
+      </motion.nav>
     </div>
   );
 };
