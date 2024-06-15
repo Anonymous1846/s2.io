@@ -46,7 +46,10 @@ const Contact = () => {
 
   return (
     <div className="grid sm:grid-cols-2 items-start gap-16 p-4 mx-auto max-w-4xl font-[sans-serif]">
-      <div>
+      <motion.div
+      variants={container(0)}
+      initial="hidden"
+      animate="visible">
         <h1 className="text-white text-3xl font-extrabold">Let's Talk</h1>
         <p className="text-white text-sm mt-4">
           Want to catch up for cofee ?
@@ -75,11 +78,11 @@ const Contact = () => {
             </li>
           </ul>
         </div>
-      </div>
+      </motion.div>
       <motion.form onSubmit={handleSubmit} className="ml-auto space-y-4"
-      variants={container(0)}
-      initial="hidden"
-      animate="visible">
+      initial={{x:100, opacity:0}}
+      animate={{x:0,opacity:1}}
+      transition={{duration:1,delay:0.5}}>
       <input
         type="text"
         placeholder="Name"

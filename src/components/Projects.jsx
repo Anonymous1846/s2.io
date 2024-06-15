@@ -1,27 +1,41 @@
-import {PROJECTS} from '../constants'
+import { PROJECTS } from '../constants';
+import { motion } from 'framer-motion';
+
 const Projects = () => {
   return (
-    <div className="border-b border-neutral-900 pb-4">
-        <h1 className="my-20 text-center text-4xl">
-            <div>{PROJECTS.map((project,index)=>
-            (
-                <div key={index} className='mb-8 flex flex-wrap lg:justify-center'>
-                    <div className='w-full max-w-xl lg:w-3/4'>
-                        <h6 className='mb-2 font-semibold'>{project.title}</h6>
-                        <p className='mb-4 text-neutral-400'>{project.description}</p>
-                        {project.tech.map((tech,index)=>(
-                            <span key={index} className='mr-2 rounded bg-neutral-900 px-2 py-1 text-sm font-medium text-purple-900'>
-                                    {tech}
-                            </span>
-                        ))}
-                    </div>          
-                </div>
-            )
-            )}
-            </div>
-        </h1>
+    <div className="flex flex-col gap-2 w-70">
+      {PROJECTS.map((project, index) => (
+        <motion.div
+          key={index}
+          initial={{ x: index % 2 === 0 ? 200 : -200, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 2, ease: 'easeInOut' }}
+          className="my-2 p-2 rounded-lg relative border border-gray-500"
+        >
+          <h2 className="text-2xl font-bold">{project.title}</h2>
+          <hr className="my-2" />
+          <p className="text-sm my-2">{project.description}</p>
+          <ul className="flex flex-wrap gap-2">
+            {project.tech.map((tech, index) => (
+              <li key={index} className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full px-2 py-1 text-sm">
+                {tech}
+              </li>
+            ))}
+          </ul>
+          {project.url && (
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 hover:text-blue-900"
+            >
+              Read more
+            </a>
+          )}
+        </motion.div>
+      ))}
     </div>
-  )
-}
+  );
+};
 
 export default Projects;
