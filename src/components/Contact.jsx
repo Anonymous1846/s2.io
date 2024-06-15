@@ -1,4 +1,13 @@
 import { useState } from 'react';
+import {motion} from 'framer-motion'
+const container = (delay) =>({
+  hidden:{x:-100,opacity:0},
+  visible:{
+    x:0,
+    opacity:1,
+    transition:{duration:2,delay:delay},
+  },
+});
 
 const Contact = () => {
   const [name, setName] = useState('');
@@ -38,15 +47,15 @@ const Contact = () => {
   return (
     <div className="grid sm:grid-cols-2 items-start gap-16 p-4 mx-auto max-w-4xl font-[sans-serif]">
       <div>
-        <h1 className="text-gray-800 text-3xl font-extrabold">Let's Talk</h1>
-        <p className="text-sm text-gray-500 mt-4">
-          Want to catch up, 
+        <h1 className="text-white text-3xl font-extrabold">Let's Talk</h1>
+        <p className="text-white text-sm mt-4">
+          Want to catch up for cofee ?
         </p>
         <div className="mt-12">
-          <h2 className="text-gray-800 text-base font-bold">Email</h2>
+          <h2 className="text-white text-base font-bold">Email</h2>
           <ul className="mt-4">
             <li className="flex items-center">
-              <div className="bg-[#e6e6e6cf] h-10 w-10 rounded-full flex items-center justify-center shrink-0">
+              <div className="h-10 w-10 rounded-full flex items-center justify-center shrink-0">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   width="20px"
@@ -60,48 +69,49 @@ const Contact = () => {
                   />
                 </svg>
               </div>
-              <a href="javascript:void(0)" className="text-[#007bff] text-sm ml-4">
-                <small className="block">Mail</small>
+              <a href="mailto:sharath2546@gmail.com" className="text-[#007bff] text-sm ml-4">
                 <strong>sharath2546@gmail.com</strong>
               </a>
             </li>
           </ul>
         </div>
       </div>
-      <form onSubmit={handleSubmit} className="ml-auto space-y-4">
-        <input
-          type="text"
-          placeholder="Name"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          className="w-full rounded-md py-3 px-4 border-b text-gray-800 text-sm outline-blue-500 focus:bg-transparent"
-        />
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          className="w-full rounded-md py-3 px-4 border-b text-gray-800 text-sm outline-blue-500 focus:bg-transparent"
-       
-    />
-    <input
-      type="text"
-          placeholder="Subject"
-          value={subject}
-          onChange={(event) => setSubject(event.target.value)}
-      className="w-full rounded-md py-3 px-4 border-b text-gray-800 text-sm outline-blue-500 focus:bg-transparent"
-    />
-    <textarea
-    type="email"
-    placeholder="Write your thoughts"
-    value={message}
-    onChange={(event) => setMessage(event.target.value)}
-      rows={6}
-      className="w-full rounded-md px-4 border-b text-gray-800 text-sm pt-3 outline-blue-500 focus:bg-transparent"
-      defaultValue={""}
-    />
-    <button type="submit" class="text-white bg-gradient-to-br from-green-400 to-blue-600 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-green-200 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">Send Message</button>
-  </form>
+      <motion.form onSubmit={handleSubmit} className="ml-auto space-y-4"
+      variants={container(0)}
+      initial="hidden"
+      animate="visible">
+      <input
+        type="text"
+        placeholder="Name"
+        value={name}
+        onChange={(event) => setName(event.target.value)}
+        className="w-full rounded-md py-3 px-4 border border-gray-300 bg-transparent text-gray-800 text-sm outline-none focus:bg-transparent focus:border-blue-500"
+      />
+      <input
+        type="email"
+        placeholder="Email"
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
+        className="w-full rounded-md py-3 px-4 border  border-gray-300 bg-transparent text-gray-800 text-sm outline-none focus:bg-transparent focus:border-blue-500"
+      />
+      <input
+        type="text"
+        placeholder="Subject"
+        value={subject}
+        onChange={(event) => setSubject(event.target.value)}
+        className="w-full rounded-md py-3 px-4 border border-gray-300 bg-transparent text-gray-800 text-sm outline-none focus:bg-transparent focus:border-blue-500"
+      />
+      <textarea
+        type="email"
+        placeholder="Write your thoughts"
+        value={message}
+        onChange={(event) => setMessage(event.target.value)}
+        rows={6}
+        className="w-full rounded-md px-4 py-3 border border-gray-300 bg-transparent text-gray-800 text-sm outline-none focus:bg-transparent focus:border-blue-500"
+        defaultValue={""}
+      />
+      <button type="submit" class="text-white bg-gradient-to-br from-green-400 to-blue-600 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-green-200 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">Send Message</button>
+  </motion.form>
 </div>
 
   )

@@ -1,7 +1,7 @@
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Terminal from "./components/Terminal";
-import Project from './components/Projects'
+import Projects from './components/Projects'
 import Skills from "./components/Skills";
 import Contact from './components/Contact'
 
@@ -21,6 +21,9 @@ const App = () => {
     case 'Skills':
       componentToRender = <Skills />;
       break;
+    case 'Projects':
+      componentToRender = <Projects />;
+    break;
     case 'Contact':
       componentToRender = <Contact/>
       break;

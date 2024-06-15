@@ -29,7 +29,12 @@ const Navbar = ({ onComponentChange }) => {
                 About
               </a>
             </li>
-            <li>
+            <li className="mr-6">
+              <a href="#" onClick={() => onComponentChange('Projects')} className="text-lg font-medium text-gray-600 hover:text-gray-900">
+                Projects
+              </a>
+            </li>
+            <li className="mr-6">
               <a href="#" onClick={() => onComponentChange('Skills')} className="text-lg font-medium text-gray-600 hover:text-gray-900">
                 Skills
               </a>
@@ -53,17 +58,22 @@ const Navbar = ({ onComponentChange }) => {
                 </a>
               </li>
               <li className="px-4 py-2 hover:bg-gray-100">
-                <a href="#" className="text-lg font-medium text-gray-600 hover:text-gray-900">
+                <a href="#" className="text-lg font-medium text-gray-600 hover:text-gray-900" onClick={() => onComponentChange('Contact')}>
                   Contact
                 </a>
               </li>
               <li className="px-4 py-2 hover:bg-gray-100">
-                <a href="#" className="text-lg font-medium text-gray-600 hover:text-gray-900">
+                <a href="#" className="text-lg font-medium text-gray-600 hover:text-gray-900" onClick={() => onComponentChange('Terminal')}>
                   About
                 </a>
               </li>
               <li className="px-4 py-2 hover:bg-gray-100">
-                <a href="#" className="text-lg font-medium text-gray-600 hover:text-gray-900">
+                <a href="#" className="text-lg font-medium text-gray-600 hover:text-gray-900" onClick={() => onComponentChange('Projects')}>
+                  Projects
+                </a>
+              </li>
+              <li className="px-4 py-2 hover:bg-gray-100">
+                <a href="#" className="text-lg font-medium text-gray-600 hover:text-gray-900" onClick={() => onComponentChange('Skills')}>
                   Skills
                 </a>
               </li>
