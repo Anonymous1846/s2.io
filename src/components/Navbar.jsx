@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 const Navbar = ({ onComponentChange }) => {
   const [showDropdown, setShowDropdown] = useState(false);
-
+  
   return (
     <div>
       <motion.nav
@@ -13,9 +13,7 @@ const Navbar = ({ onComponentChange }) => {
         className="mb-20 flex items-center justify-between py-4 md:px-10 lg:px-20"
       >
         <div className="flex flex-shrink-0 items-center">
-          <h1 className="text-2xl font-bold text-white">
-            S2IO
-          </h1>
+        <h1 class="text-2xl font-bold text-white hover:underline hover:no-slash">S2/IO</h1>
         </div>
         <div className="hidden md:flex items-center justify-end">
           <ul className="flex flex-wrap justify-end">
