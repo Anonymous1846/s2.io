@@ -10,7 +10,7 @@ import { motion } from 'framer-motion';
 const Skills = () => {
   return (
     <div>
-      <div className="border-b border-neutral-800 pb-8">
+      <div className="border-b border-neutral-800 pb-4">
         <h1 className="my-10 text-center text-4xl">Web Development</h1>        
         <div className="flex flex-wrap items-center justify-center gap-4">
           <motion.div
@@ -69,8 +69,8 @@ const Skills = () => {
           </motion.div>
         </div>
       </div>
-      <div className="pt-6 border-b border-neutral-800 pb-8">
-        <h1 className="my-10 text-center text-4xl">Cyber Security</h1>        
+      <div className="pt-2 border-b border-neutral-800 pb-4">
+        <h1 className="my-10 text-center text-4xl ">Cyber Security</h1>        
         <div className="flex flex-wrap items-center justify-center gap-4">
           <motion.div
             initial={{ x: 200, opacity: 0 }}
@@ -92,7 +92,7 @@ const Skills = () => {
           </motion.div>
         </div>
       </div>
-      <div className="pt-6">
+      <div className="pt-2">
         <h1 className="my-10 text-center text-4xl">Progamming Languages and Tools</h1>        
         <div className="flex flex-wrap items-center justify-center gap-4">
           <motion.div

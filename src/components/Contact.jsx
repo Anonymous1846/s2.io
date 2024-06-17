@@ -50,12 +50,11 @@ const Contact = () => {
       variants={container(0)}
       initial="hidden"
       animate="visible">
-        <h1 className="text-white text-3xl font-extrabold">Let's Talk</h1>
-        <p className="text-white text-sm mt-4">
+        <h1 className="text-gray-400 text-3xl font-extrabold">Let's Talk</h1>
+        <p className="text-gray-400 text-sm mt-4">
           Want to catch up for cofee ?
         </p>
         <div className="mt-12">
-          <h2 className="text-white text-base font-bold">Email</h2>
           <ul className="mt-4">
             <li className="flex items-center">
               <div className="h-10 w-10 rounded-full flex items-center justify-center shrink-0">
@@ -88,21 +87,21 @@ const Contact = () => {
         placeholder="Name"
         value={name}
         onChange={(event) => setName(event.target.value)}
-        className="w-full rounded-md py-3 px-4 border border-gray-300 bg-transparent text-gray-800 text-sm outline-none focus:bg-transparent focus:border-blue-500"
+        className="w-full rounded-md py-3 px-4 border border-gray-300 bg-transparent text-gray-400 text-sm outline-none focus:bg-transparent focus:border-blue-500"
       />
       <input
         type="email"
         placeholder="Email"
         value={email}
         onChange={(event) => setEmail(event.target.value)}
-        className="w-full rounded-md py-3 px-4 border  border-gray-300 bg-transparent text-gray-800 text-sm outline-none focus:bg-transparent focus:border-blue-500"
+        className="w-full rounded-md py-3 px-4 border  border-gray-300 bg-transparent text-gray-400 text-sm outline-none focus:bg-transparent focus:border-blue-500"
       />
       <input
         type="text"
         placeholder="Subject"
         value={subject}
         onChange={(event) => setSubject(event.target.value)}
-        className="w-full rounded-md py-3 px-4 border border-gray-300 bg-transparent text-gray-800 text-sm outline-none focus:bg-transparent focus:border-blue-500"
+        className="w-full rounded-md py-3 px-4 border border-gray-300 bg-transparent text-gray-400 text-sm outline-none focus:bg-transparent focus:border-blue-500"
       />
       <textarea
         type="email"
@@ -110,7 +109,7 @@ const Contact = () => {
         value={message}
         onChange={(event) => setMessage(event.target.value)}
         rows={6}
-        className="w-full rounded-md px-4 py-3 border border-gray-300 bg-transparent text-gray-800 text-sm outline-none focus:bg-transparent focus:border-blue-500"
+        className="w-full rounded-md px-4 py-3 border border-gray-300 bg-transparent text-gray-400 text-sm outline-none focus:bg-transparent focus:border-blue-500"
         defaultValue={""}
       />
       <button type="submit" class="text-white bg-gradient-to-br from-green-400 to-blue-600 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-green-200 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">Send Message</button>

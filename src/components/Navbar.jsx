@@ -13,7 +13,10 @@ const Navbar = ({ onComponentChange }) => {
         className="mb-20 flex items-center justify-between py-4 md:px-10 lg:px-20"
       >
         <div className="flex flex-shrink-0 items-center">
-        <h1 class="text-2xl font-bold text-white hover:underline hover:no-slash">S2/IO</h1>
+          <a href="/">
+          <h1 class="text-2xl font-bold text-gray-400 hover:underline hover:text-gray-700">S2/IO</h1>
+          </a>
+        
         </div>
         <div className="hidden md:flex items-center justify-end">
           <ul className="flex flex-wrap justify-end">
@@ -23,22 +26,22 @@ const Navbar = ({ onComponentChange }) => {
               </a>
             </li>
             <li className="mr-6">
-              <a href="#" onClick={() => onComponentChange('Contact')} className="text-lg font-medium text-gray-600 hover:text-gray-900">
+              <a href="#" onClick={() => onComponentChange('Contact')} className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
                 Contact
               </a>
             </li>
             <li className="mr-6">
-              <a href="#" onClick={() => onComponentChange('Terminal')} className="text-lg font-medium text-gray-600 hover:text-gray-900">
+              <a href="#" onClick={() => onComponentChange('Terminal')} className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
                 About
               </a>
             </li>
             <li className="mr-6">
-              <a href="#" onClick={() => onComponentChange('Projects')} className="text-lg font-medium text-gray-600 hover:text-gray-900">
+              <a href="#" onClick={() => onComponentChange('Projects')} className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
                 Projects
               </a>
             </li>
             <li className="mr-6">
-              <a href="#" onClick={() => onComponentChange('Skills')} className="text-lg font-medium text-gray-600 hover:text-gray-900">
+              <a href="#" onClick={() => onComponentChange('Skills')} className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
                 Skills
               </a>
             </li>

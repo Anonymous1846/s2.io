@@ -6,6 +6,7 @@ import Skills from "./components/Skills";
 import Contact from './components/Contact'
 
 import { useState } from "react";
+import Cursor from "./components/Cursor";
 const App = () => {
   const [currentComponent, setCurrentComponent] = useState('Terminal');
 
@@ -40,6 +41,7 @@ const App = () => {
       </div>
       <div className="container mx-auto px-8">
         <Navbar onComponentChange={handleComponentChange} />
+        <Cursor />
         {componentToRender}
         <Footer />
       </div>
