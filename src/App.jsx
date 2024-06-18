@@ -4,12 +4,27 @@ import Projects from './components/Projects'
 import Skills from "./components/Skills";
 import Contact from './components/Contact'
 import { motion } from 'framer-motion';
-import { useState } from "react";
+import { useState,useEffect,useRef } from "react";
 import Cursor from "./components/Cursor";
 import { createBrowserRouter, RouterProvider,Routes,Route,BrowserRouter, Link } from 'react-router-dom'
 
 const App = () => {
   const [showDropdown, setShowDropdown] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClick = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setShowDropdown(false);
+      }
+    };
+
+    document.addEventListener('click', handleClick);
+
+    return () => {
+      document.removeEventListener('click', handleClick);
+    };
+  }, []);
     return (
 
     <div className="overflow-x-hidden text-neutral-300 antialiased selection:bg-cyan-300 selection:text-cyan-900">
