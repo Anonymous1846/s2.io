@@ -5,15 +5,28 @@ const Cursor = () => {
   const [cursorY, setCursorY] = useState(0);
 
   useEffect(() => {
-    document.addEventListener('mousemove', (e) => {
+    const handleMouseMove = (e) => {
       setCursorX(e.clientX);
       setCursorY(e.clientY);
-    });
+    };
+
+    const handleTouchMove = (e) => {
+      setCursorX(e.touches[0].clientX);
+      setCursorY(e.touches[0].clientY);
+    };
+
+    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('touchmove', handleTouchMove);
+
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('touchmove', handleTouchMove);
+    };
   }, []);
 
   return (
     <div
-      className="fixed top-0 left-0 w-10 h-10 rounded-full bg-gray-500 opacity-30"
+      className="fixed top-0 left-0 w-10 h-10 rounded-full border border-gray-200 bg-gray-500 opacity-15"
       style={{
         transform: `translate(${cursorX}px, ${cursorY}px)`,
       }}

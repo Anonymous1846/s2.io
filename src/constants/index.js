@@ -1,8 +1,11 @@
-export const INTRO = `I'm Sharath Sunil, a cybersecurity enthusiast full stack developer and a 
-lifelong student. My passion towards computer science began when I was in higher secondary school. 
-My curiosity helped me to dvelve right into the art of programming. I worked my way from web development to data science and
-cybersecurity. I have done my Masters and Bachelors from Amrita Vishwa Vidyapeetham where I have gained practical and theoritical
-knowledgde on these subjects.`
+export const INTRO = {
+    about_me: `I'm Sharath Sunil, a seasoned cybersecurity enthusiast, OSINT researcher and full-stack developer 
+    with a passion for computer science. With a strong educational background in Master's and
+     Bachelor's degrees from Amrita Vishwa Vidyapeetham, I've developed a solid foundation in 
+     cybersecurity, OSINT, and web development.`,
+    continous_learning:`As a lifelong student, I'm committed to staying updated with the latest trends and technologies in the cybersecurity industry. 
+I'm always looking for opportunities to expand my knowledge and skills, ensuring that my expertise remains current and effective.`
+}
 
 export const PROJECTS = [
     {
