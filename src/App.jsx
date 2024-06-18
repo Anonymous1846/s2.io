@@ -75,7 +75,7 @@ const App = () => {
               initial={{ y: -100, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.5, ease: 'easeInOut' }}
-              className="absolute top-12 right-0 w-40 bg-white shadow-md py-2"
+              className="absolute top-12 right-0 w-40 bg-white shadow-md py-2 z-50"
             >
               <li className="px-4 py-2 hover:bg-gray-100">
                 <a target="_blank" rel="noopener noreferrer" href="Sharath Sunil_Resume.pdf" className="text-lg font-medium text-gray-600 hover:text-gray-900">
@@ -116,6 +116,7 @@ const App = () => {
         <Route path="/skills" element={<Skills />} />
       </Routes>
         </BrowserRouter>
+        <Footer/>
       </div>
       
     </div>
