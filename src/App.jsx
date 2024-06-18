@@ -6,34 +6,9 @@ import Contact from './components/Contact'
 import { motion } from 'framer-motion';
 import { useState } from "react";
 import Cursor from "./components/Cursor";
-import {createBrowserRouter,RouterProvider,Link} from 'react-router-dom'
+import { createBrowserRouter, RouterProvider,Routes,Route,BrowserRouter, Link } from 'react-router-dom'
 
 const App = () => {
-  const router = createBrowserRouter([
-    {
-      path:'/',
-      element:<Terminal/>
-    },
-    {
-      path:'/about',
-      element:<Terminal/>
-    },
-    {
-      path:'/contact',
-      element:<Contact/>
-    },
-    {
-      path:'/projects',
-      element:<Projects/>
-    },
-    {
-      path:'/skills',
-      element:<Skills/>
-    },
-    {
-      path:''
-    }
-  ])
   const [showDropdown, setShowDropdown] = useState(false);
     return (
 
@@ -44,6 +19,7 @@ const App = () => {
         </div>
       </div>
       <div className="container mx-auto px-8">
+        <BrowserRouter>
       <motion.nav
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -51,37 +27,37 @@ const App = () => {
         className="mb-20 flex items-center justify-between py-4 md:px-10 lg:px-20"
       >
         <div className="flex flex-shrink-0 items-center">
-          <a href="/">
+          <Link to="/">
           <h1 className="text-2xl font-bold text-gray-400 hover:underline hover:text-gray-700">S2/IO</h1>
-          </a>
+          </Link>
         
         </div>
         <div className="hidden md:flex items-center justify-end">
           <ul className="flex flex-wrap justify-end">
             <li className="mr-6 relative inline-flex items-center justify-center p-0.5 mb-2 me-2 overflow-hidden text-sm font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-green-400 to-blue-600 group-hover:from-green-400 group-hover:to-blue-600 hover:text-white dark:text-white focus:ring-4 focus:outline-none focus:ring-green-200 dark:focus:ring-green-800">
-              <a href="/Sharath Sunil_Resume.pdf" className="relative px-5 py-2.5 transition-all ease-in duration-75 bg-white dark:bg-gray-900 rounded-md group-hover:bg-opacity-0">
+              <a target="_blank" rel="noopener noreferrer" href="Sharath Sunil_Resume.pdf" className="relative px-5 py-2.5 transition-all ease-in duration-75 bg-white dark:bg-gray-900 rounded-md group-hover:bg-opacity-0">
                 Resume
               </a>
             </li>
             <li className="mr-6">
-              <a href="/contact" className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
+              <Link to="/contact" className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
                 Contact
-              </a>
+              </Link>
             </li>
             <li className="mr-6">
-              <a href="/about" className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
+              <Link to="/about" className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
                 About
-              </a>
+              </Link>
             </li>
             <li className="mr-6">
-              <a href="/projects" className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
+              <Link to="/projects" className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
                 Projects
-              </a>
+              </Link>
             </li>
             <li className="mr-6">
-              <a href="/skills" className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
+              <Link to="/skills" className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
                 Skills
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
@@ -102,40 +78,48 @@ const App = () => {
               className="absolute top-12 right-0 w-40 bg-white shadow-md py-2"
             >
               <li className="px-4 py-2 hover:bg-gray-100">
-                <a href="/Sharath Sunil_Resume.pdf" className="text-lg font-medium text-gray-600 hover:text-gray-900">
+                <a target="_blank" rel="noopener noreferrer" href="Sharath Sunil_Resume.pdf" className="text-lg font-medium text-gray-600 hover:text-gray-900">
                   Resume
                 </a>
               </li>
               <li className="px-4 py-2 hover:bg-gray-100">
-                <a href="/contact" className="text-lg font-medium text-gray-600 hover:text-gray-900">
+                <Link to="/contact" className="text-lg font-medium text-gray-600 hover:text-gray-900">
                   Contact
-                </a>
+                </Link>
               </li>
               <li className="px-4 py-2 hover:bg-gray-100">
-                <a href="/" className="text-lg font-medium text-gray-600 hover:text-gray-900">
+                <Link to="/about" className="text-lg font-medium text-gray-600 hover:text-gray-900">
                   About
-                </a>
+                </Link>
               </li>
               <li className="px-4 py-2 hover:bg-gray-100">
-                <a href="/projects" className="text-lg font-medium text-gray-600 hover:text-gray-900">
+                <Link to="/projects" className="text-lg font-medium text-gray-600 hover:text-gray-900">
                   Projects
-                </a>
+                </Link>
               </li>
               <li className="px-4 py-2 hover:bg-gray-100">
-                <a href="/skills" className="text-lg font-medium text-gray-600 hover:text-gray-900">
+                <Link to="/skills" className="text-lg font-medium text-gray-600 hover:text-gray-900">
                   Skills
-                </a>
+                </Link>
               </li>
             </motion.ul>
           )}
         </div>
       </motion.nav>
+   
         <Cursor />
-        <RouterProvider router={router}/>
-        <Footer />
+        <Routes>
+        <Route path="/" element={<Terminal />} />
+        <Route path="/about" element={<Terminal />} />
+        <Route path="/projects" element={<Projects />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/skills" element={<Skills />} />
+      </Routes>
+        </BrowserRouter>
       </div>
-
+      
     </div>
+    
   )
 }
 
