@@ -10,7 +10,13 @@ import { motion } from 'framer-motion';
 const Skills = () => {
   return (
     <div>
-      <div className="border-b border-neutral-800 pb-4">
+<div
+  className="border-b border-r border-gray-80 pb-4"
+  style={{
+    boxShadow: "0px 2px 10px rgba(31, 41, 55, 0.2), 0px 4px 4px rgba(0, 0, 0, 0.05)",
+    borderImage: "linear-gradient(to top left,rgba(0, 0, 0, 0.1) , rgba(199, 199, 199, 0.3)) 1",
+  }}
+>
         <h1 className="my-10 text-center text-4xl">Web Development</h1>        
         <div className="flex flex-wrap items-center justify-center gap-4">
           <motion.div
@@ -69,7 +75,13 @@ const Skills = () => {
           </motion.div>
         </div>
       </div>
-      <div className="pt-2 border-b border-neutral-800 pb-4">
+      <div
+  className="border-b border-r border-gray-80 pb-4"
+  style={{
+    boxShadow: "0px 0px 10px rgba(31, 41, 55, 0.1), 0px 2px 1px rgba(0, 0, 0, 0.05)",
+    borderImage: "linear-gradient(to top left,rgba(0, 0, 0, 0.1) , rgba(199, 199, 199, 0.3)) 1",
+  }}
+>
         <h1 className="my-10 text-center text-4xl ">Cyber Security</h1>        
         <div className="flex flex-wrap items-center justify-center gap-4">
           <motion.div
@@ -92,7 +104,13 @@ const Skills = () => {
           </motion.div>
         </div>
       </div>
-      <div className="pt-2">
+      <div
+  className="border-b border-r border-gray-80 pb-4"
+  style={{
+    boxShadow: "0px 0px 10px rgba(31, 41, 55, 0.1), 0px 4px 4px rgba(0, 0, 0, 0.05)",
+    borderImage: "linear-gradient(to top left,rgba(0, 0, 0, 0.1) , rgba(199, 199, 199, 0.3)) 1",
+  }}
+>
         <h1 className="my-10 text-center text-4xl">Progamming Languages and Tools</h1>        
         <div className="flex flex-wrap items-center justify-center gap-4">
           <motion.div

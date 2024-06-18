@@ -17,7 +17,7 @@ const Projects = () => {
           <p className="text-sm my-2">{project.description}</p>
           <ul className="flex flex-wrap gap-2">
             {project.tech.map((tech, index) => (
-              <li key={index} className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-full px-2 py-1 text-sm">
+              <li key={index} className="bg-gradient-to-r from-indigo-500 via-purple-700 to-pink-500 rounded-full px-2 py-1 text-sm">
                 {tech}
               </li>
             ))}

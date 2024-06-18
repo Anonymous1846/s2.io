@@ -20,7 +20,7 @@ export const PROJECTS = [
         title:'An Effective Approach for Classifying Acute Lymphoblastic Leukemia Using Hybrid Hierarchical Classifiers',
         description:`I've developed a novel approach to improve binary blood cancer detection and treatment. By combining deep CNN learning algorithms with REST API, my system accurately predicts cancer subtypes. 
         This innovative approach has the potential to significantly improve blood cancer outcomes, ultimately saving lives.`,
-        url:'',
+        url:'https://link.springer.com/chapter/10.1007/978-981-19-0745-6_3',
         tech:['Python3','Flask','JavaScript','TensorFlow','sklearn']
 
     },
