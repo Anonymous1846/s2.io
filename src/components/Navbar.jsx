@@ -14,7 +14,7 @@ const Navbar = ({ onComponentChange }) => {
       >
         <div className="flex flex-shrink-0 items-center">
           <a href="/">
-          <h1 class="text-2xl font-bold text-gray-400 hover:underline hover:text-gray-700">S2/IO</h1>
+          <h1 className="text-2xl font-bold text-gray-400 hover:underline hover:text-gray-700">S2/IO</h1>
           </a>
         
         </div>
