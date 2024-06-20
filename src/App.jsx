@@ -6,7 +6,8 @@ import Contact from './components/Contact'
 import { motion } from 'framer-motion';
 import { useState,useEffect,useRef } from "react";
 import Cursor from "./components/Cursor";
-import { createBrowserRouter, RouterProvider,Routes,Route,BrowserRouter, Link } from 'react-router-dom'
+import {Routes,Route,BrowserRouter, Link,Navigate } from 'react-router-dom'
+import NotFound from "./components/Not Found"
 
 const App = () => {
   const [showDropdown, setShowDropdown] = useState(false);
@@ -43,7 +44,7 @@ const App = () => {
       >
         <div className="flex flex-shrink-0 items-center">
           <Link to="/">
-          <h1 className="text-2xl font-bold text-gray-400 hover:underline hover:text-gray-700">S2/IO</h1>
+          <h1 className="text-2xl font-bold text-gray-500 hover:underline hover:text-gray-700">S2/IO</h1>
           </Link>
         
         </div>
@@ -55,22 +56,22 @@ const App = () => {
               </a>
             </li>
             <li className="mr-6">
-              <Link to="/contact" className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
+              <Link to="/contact" className="text-lg font-medium text-gray-500 hover:text-gray-700 hover:underline">
                 Contact
               </Link>
             </li>
             <li className="mr-6">
-              <Link to="/about" className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
+              <Link to="/about" className="text-lg font-medium text-gray-500 hover:text-gray-700 hover:underline">
                 About
               </Link>
             </li>
             <li className="mr-6">
-              <Link to="/projects" className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
+              <Link to="/projects" className="text-lg font-medium text-gray-500 hover:text-gray-700 hover:underline">
                 Projects
               </Link>
             </li>
             <li className="mr-6">
-              <Link to="/skills" className="text-lg font-medium text-gray-400 hover:text-gray-700 hover:underline">
+              <Link to="/skills" className="text-lg font-medium text-gray-500 hover:text-gray-700 hover:underline">
                 Skills
               </Link>
             </li>
@@ -97,6 +98,7 @@ const App = () => {
                   Resume
                 </a>
               </li>
+             
               <li className="px-4 py-2 hover:bg-gray-100">
                 <Link to="/contact" className="text-lg font-medium text-gray-600 hover:text-gray-900">
                   Contact
@@ -129,6 +131,8 @@ const App = () => {
         <Route path="/projects" element={<Projects />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/skills" element={<Skills />} />
+        <Route path="*" element={<Navigate to="/404" />} />
+        <Route path="/404" element={<NotFound />} />
       </Routes>
         </BrowserRouter>
         <Footer/>

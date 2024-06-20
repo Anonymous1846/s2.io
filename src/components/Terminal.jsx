@@ -21,7 +21,7 @@ const Terminal = () => {
             variants={container(0)}
             initial="hidden"
             animate="visible"
-            className="pb-4 text-4xl font-thin tracking-tight lg:mt-16 lg:text-8xl glitch" data-text="Sharath Sunil">Sharath Sunil
+            className="pb-4 text-4xl font-thin tracking-tight lg:mt-16 lg:text-6xl glitch" data-text="Sharath Sunil">Sharath Sunil
             </motion.h1>
             
             <motion.span 
