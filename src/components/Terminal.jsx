@@ -12,11 +12,11 @@ const container = (delay) =>({
   },
 });
 
-const Terminal = () => {
+const Terminal = ({title}) => {
   return (
     <div className="border-b border-neutral-900 pb-4 lg:mb-30">
       <Helmet>
-        <title>Sharath Sunil | About</title>
+        <title>Sharath Sunil | {title}</title>
       </Helmet>
       <div className="flex flex-wrap">
         <div className="w-full lg:w-1/2">

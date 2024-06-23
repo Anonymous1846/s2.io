@@ -126,8 +126,8 @@ const App = () => {
    
         <Cursor />
         <Routes>
-        <Route path="/" element={<Terminal />} />
-        <Route path="/about" element={<Terminal />} />
+        <Route path="/" element={<Terminal title ="Home"/>} />
+        <Route path="/about" element={<Terminal title ="About"/>} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/skills" element={<Skills />} />
