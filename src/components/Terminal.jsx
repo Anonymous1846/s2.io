@@ -1,6 +1,7 @@
 import { INTRO } from '../constants';
 import profilePic from "../assets/sharath-profile.jpeg";
 import {motion} from 'framer-motion'
+import { Helmet } from 'react-helmet';
 
 const container = (delay) =>({
   hidden:{x:-100,opacity:0},
@@ -14,6 +15,9 @@ const container = (delay) =>({
 const Terminal = () => {
   return (
     <div className="border-b border-neutral-900 pb-4 lg:mb-30">
+      <Helmet>
+        <title>Sharath Sunil | About</title>
+      </Helmet>
       <div className="flex flex-wrap">
         <div className="w-full lg:w-1/2">
           <div className="flex flex-col items-center lg:items-start ">

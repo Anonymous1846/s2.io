@@ -6,10 +6,14 @@ import { IoLogoJavascript } from "react-icons/io";
 import { FaGitAlt } from "react-icons/fa6";
 import { VscVscode } from "react-icons/vsc";
 import { motion } from 'framer-motion';
+import { Helmet } from "react-helmet";
 
 const Skills = () => {
   return (
     <div>
+          <Helmet>
+        <title>Sharath Sunil | Skills</title>
+        </Helmet>
 <div
   className="border-b border-r border-gray-80 pb-4"
   style={{

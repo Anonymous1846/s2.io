@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Helmet } from 'react-helmet';
 
 const container = (delay) => ({
   hidden: { x: -100, opacity: 0 },
@@ -55,6 +56,9 @@ const Contact = () => {
 
   return (
     <div className="grid sm:grid-cols-2 items-start gap-16 p-4 mx-auto max-w-4xl font-[sans-serif]">
+      <Helmet>
+        <title>Sharath Sunil | Contact</title>
+        </Helmet>
       <motion.div
         variants={container(0)}
         initial="hidden"

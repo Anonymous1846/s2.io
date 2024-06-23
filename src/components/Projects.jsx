@@ -1,9 +1,13 @@
 import { PROJECTS } from '../constants';
 import { motion } from 'framer-motion';
+import { Helmet } from 'react-helmet';
 
 const Projects = () => {
   return (
     <div className="flex flex-col gap-2 w-70">
+      <Helmet>
+        <title>Sharath Sunil | Projects</title>
+        </Helmet>
       {PROJECTS.map((project, index) => (
         <motion.div
           key={index}

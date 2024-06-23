@@ -9,6 +9,7 @@ import Cursor from "./components/Cursor";
 import {Routes,Route,BrowserRouter, Link,Navigate } from 'react-router-dom'
 import NotFound from "./components/Not Found"
 
+
 const App = () => {
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef(null);
@@ -27,7 +28,6 @@ const App = () => {
     };
   }, []);
     return (
-
     <div className="overflow-x-hidden text-neutral-300 antialiased selection:bg-cyan-300 selection:text-cyan-900">
       <div className="fixed top-0 -z-10 h-full w-full">
         <div className="relative size-full bg-slate-950">
