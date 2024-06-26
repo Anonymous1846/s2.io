@@ -1,7 +1,8 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet';
 import emailjs from '@emailjs/browser';
+
 const container = (delay) => ({
   hidden: { x: -100, opacity: 0 },
   visible: {
@@ -13,20 +14,28 @@ const container = (delay) => ({
 
 const Contact = () => {
   const form = useRef();
+  const [sending, setSending] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [failure, setFailure] = useState(false);
 
   const sendEmail = (e) => {
     e.preventDefault();
+    setSending(true);
 
     emailjs
-      .sendForm('service_lqmnkrh', 'template_ao0gtc1', form.current, {
+     .sendForm('service_lqmnkrh', 'template_yxn5mdm', form.current, {
         publicKey: 'kbT2UO9_fpoCoI2go',
       })
-      .then(
+     .then(
         () => {
           console.log('SUCCESS!');
+          setSuccess(true);
+          setSending(false);
         },
         (error) => {
-          console.log('FAILED...', error.text);
+          console.log('FAILED...', error);
+          setFailure(true);
+          setSending(false);
         },
       );
   };
@@ -34,7 +43,7 @@ const Contact = () => {
     <div className="grid sm:grid-cols-2 items-start gap-16 p-4 mx-auto max-w-4xl font-[sans-serif]">
       <Helmet>
         <title>Sharath Sunil | Contact</title>
-        </Helmet>
+      </Helmet>
       <motion.div
         variants={container(0)}
         initial="hidden"
@@ -68,43 +77,49 @@ const Contact = () => {
           </ul>
         </div>
       </motion.div>
-      <motion.form onSubmit={sendEmail} className="ml-auto space-y-4"
+      <motion.form ref={form} onSubmit={sendEmail} className="ml-auto space-y-4"
         initial={{ x: 100, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
-transition={{ duration: 1, delay: 0.5 }}
+        transition={{ duration: 1, delay: 0.5 }}
       >
         <input
           type="text"
           placeholder="Name"
-          
-          
+          name="from_name"
           className="w-full rounded-md py-3 px-4 border border-gray-300 bg-transparent text-gray-400 text-sm outline-none focus:bg-transparent focus:border-blue-500"
         />
-        <input
+       <input
           type="email"
           placeholder="Email"
-          
-          
+          name="from_email"
           className="w-full rounded-md py-3 px-4 border border-gray-300 bg-transparent text-gray-400 text-sm outline-none focus:bg-transparent focus:border-blue-500"
         />
         <input
           type="text"
           placeholder="Subject"
-          
-          
+          name="subject"
           className="w-full rounded-md py-3 px-4 border border-gray-300 bg-transparent text-gray-400 text-sm outline-none focus:bg-transparent focus:border-blue-500"
         />
         <textarea
-          type="email"
-          placeholder="Write your thoughts"
-          
-          
-          rows={6}
-          className="w-full rounded-md px-4 py-3 border border-gray-300 bg-transparent text-gray-400 text-sm outline-none focus:bg-transparent focus:border-blue-500"
-          
+          type="text"
+          placeholder="Message"
+          name="message"
+          rows={5}
+          className="w-full rounded-md py-3 px-4 border border-gray-300 bg-transparent text-gray-400 text-sm outline-none focus:bg-transparent focus:border-blue-500"
         />
-        <button type="submit" className="text-white bg-gradient-to-br from-green-400 to-blue-600 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-green-200 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">Send Message</button>
-        
+        <button
+          type="submit"
+          className="text-white bg-gradient-to-r from-cyan-500 to-blue-500 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-cyan-300 dark:focus:ring-cyan-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2"
+          disabled={sending}
+        >
+          {sending? 'Sending...' : 'Send Message'}
+        </button>
+        {success && (
+          <p className="text-green-500 text-sm">Email sent successfully!</p>
+        )}
+        {failure && (
+          <p className="text-red-500 text-sm">Failed to send email. Please try again later.</p>
+        )}
       </motion.form>
     </div>
   );

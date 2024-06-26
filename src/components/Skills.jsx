@@ -115,7 +115,7 @@ const Skills = () => {
     borderImage: "linear-gradient(to top left,rgba(0, 0, 0, 0.1) , rgba(199, 199, 199, 0.3)) 1",
   }}
 >
-        <h1 className="my-10 text-center text-4xl">Progamming Languages and Tools</h1>        
+        <h1 className="my-10 text-center text-4xl">Programming Languages and Tools</h1>        
         <div className="flex flex-wrap items-center justify-center gap-4">
           <motion.div
             initial={{ x: -200, opacity: 0 }}

@@ -45,7 +45,7 @@ const App = () => {
         <div className="flex flex-shrink-0 items-center">
           <Link to="/">
           <h1 className="text-2xl font-bold text-gray-300  hover:text-gray-700 group">S2/IO
-          <div class="bg-gray-500 h-[1.2px] w-0 group-hover:w-full transition-all duration-200"></div>
+          <div className="bg-gray-500 h-[1.2px] w-0 group-hover:w-full transition-all duration-200"></div>
           </h1>
         
           </Link>
