@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Helmet } from 'react-helmet';
-
+import emailjs from '@emailjs/browser';
 const container = (delay) => ({
   hidden: { x: -100, opacity: 0 },
   visible: {
@@ -12,48 +12,24 @@ const container = (delay) => ({
 });
 
 const Contact = () => {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [subject, setSubject] = useState('');
-  const [message, setMessage] = useState('');
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState(false);
-  const [messageText, setMessageText] = useState('');
+  const form = useRef();
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    const formData = new FormData();
-    formData.append('name', name);
-    formData.append('email', email);
-    formData.append('subject', subject);
-    formData.append('message', message);
+  const sendEmail = (e) => {
+    e.preventDefault();
 
-    try {
-      const response = await fetch('https://formspree.io/f/mwkgykrw', {
-        method: 'POST',
-        body: formData,
-        mode: 'no-cors',
-  headers: {
-    'Content-Type': 'application/json',
-  },
-      });
-      console.log(response.ok)
-      if (response.ok) {
-        setSuccess(true);
-        setError(false);
-        setMessageText('Message sent successfully!');
-      } else {
-        setError(true);
-        setSuccess(false);
-        setMessageText('Error sending message. Please try again.');
-      }
-    } catch (error) {
-      setError(true);
-      setSuccess(false);
-      setMessageText('Error sending message. Please try again.');
-    }
+    emailjs
+      .sendForm('service_lqmnkrh', 'template_ao0gtc1', form.current, {
+        publicKey: 'kbT2UO9_fpoCoI2go',
+      })
+      .then(
+        () => {
+          console.log('SUCCESS!');
+        },
+        (error) => {
+          console.log('FAILED...', error.text);
+        },
+      );
   };
-
   return (
     <div className="grid sm:grid-cols-2 items-start gap-16 p-4 mx-auto max-w-4xl font-[sans-serif]">
       <Helmet>
@@ -92,7 +68,7 @@ const Contact = () => {
           </ul>
         </div>
       </motion.div>
-      <motion.form onSubmit={handleSubmit} className="ml-auto space-y-4"
+      <motion.form onSubmit={sendEmail} className="ml-auto space-y-4"
         initial={{ x: 100, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
 transition={{ duration: 1, delay: 0.5 }}
@@ -100,44 +76,35 @@ transition={{ duration: 1, delay: 0.5 }}
         <input
           type="text"
           placeholder="Name"
-          value={name}
-          onChange={(event) => setName(event.target.value)}
+          
+          
           className="w-full rounded-md py-3 px-4 border border-gray-300 bg-transparent text-gray-400 text-sm outline-none focus:bg-transparent focus:border-blue-500"
         />
         <input
           type="email"
           placeholder="Email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
+          
+          
           className="w-full rounded-md py-3 px-4 border border-gray-300 bg-transparent text-gray-400 text-sm outline-none focus:bg-transparent focus:border-blue-500"
         />
         <input
           type="text"
           placeholder="Subject"
-          value={subject}
-          onChange={(event) => setSubject(event.target.value)}
+          
+          
           className="w-full rounded-md py-3 px-4 border border-gray-300 bg-transparent text-gray-400 text-sm outline-none focus:bg-transparent focus:border-blue-500"
         />
         <textarea
           type="email"
           placeholder="Write your thoughts"
-          value={message}
-          onChange={(event) => setMessage(event.target.value)}
+          
+          
           rows={6}
           className="w-full rounded-md px-4 py-3 border border-gray-300 bg-transparent text-gray-400 text-sm outline-none focus:bg-transparent focus:border-blue-500"
           
         />
         <button type="submit" className="text-white bg-gradient-to-br from-green-400 to-blue-600 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-green-200 dark:focus:ring-green-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2">Send Message</button>
-        {success && (
-          <div className="bg-green-100 border border-green-500 text-green-700 px-4 py-3 rounded relative" role="alert">
-            <strong className="font-bold">{messageText}</strong>
-          </div>
-        )}
-        {error && (
-          <div className="border border-red-500 text-red-700 px-4 py-3 rounded relative" role="alert">
-            <strong className="font-bold">{messageText}</strong>
-          </div>
-        )}
+        
       </motion.form>
     </div>
   );

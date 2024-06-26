@@ -56,7 +56,7 @@ const Terminal = ({title}) => {
           initial={{x:100, opacity:0}}
           animate={{x:0,opacity:1}}
           transition={{duration:1,delay:1.0}}
-          src={profilePic} alt="Picture of Mr. Sharath Sunil" className="max-w-xs max-h-120 object-contain rounded-lg border-3" />
+          src={profilePic} alt="Picture of Mr. Sharath Sunil" className="max-w-xs max-h-120 object-contain rounded-lg  m-auto border-3" />
         </div>
       </div>
     </div>
