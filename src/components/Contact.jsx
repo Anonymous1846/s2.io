@@ -31,6 +31,7 @@ const Contact = () => {
           console.log('SUCCESS!');
           setSuccess(true);
           setSending(false);
+          clearForm()
         },
         (error) => {
           console.log('FAILED...', error);
@@ -39,6 +40,9 @@ const Contact = () => {
         },
       );
   };
+  const clearForm =()=>{
+      form.current.reset()
+  }
   return (
     <div className="grid sm:grid-cols-2 items-start gap-16 p-4 mx-auto max-w-4xl font-[sans-serif]">
       <Helmet>
