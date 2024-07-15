@@ -2,11 +2,12 @@ import Footer from "./components/Footer";
 import Terminal from "./components/Terminal";
 import Projects from './components/Projects'
 import Skills from "./components/Skills";
-import Contact from './components/Contact'
+import Contact from './components/Contact';
 import Cursor from "./components/Cursor";
 import { Routes, Route, Navigate } from 'react-router-dom'
 import NotFound from "./components/Not Found"
-import Navbar from './components/Navbar'
+import Navbar from './components/Navbar';
+import Experience from './components/Experience'
 
 
 const App = () => {
@@ -24,6 +25,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={<Terminal title="Home" />} />
           <Route path="/about" element={<Terminal title="About" />} />
+          <Route path="/experience" element={<Experience/>}/>
           <Route path="/projects" element={<Projects />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/skills" element={<Skills />} />

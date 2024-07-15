@@ -33,3 +33,33 @@ export const PROJECTS = [
 
     }
 ]
+
+export const EXPERIENCE = [
+       {
+        title:'Innspark',
+        description:`Traditional manual testing methods were time-consuming and prone to errors, but automated systems have improved the process. Building on previous research, I've developed a novel approach using Hybrid 
+        Hierarchical Classifiers to classify cancer cells with improved accuracy, addressing the limitations of existing systems.`,
+        date:'July 2023 - Present',
+        role:'Cybersecurity Analyst',
+        tech:['OpenCV','Python3','sklearn','Matplotlib','sckit-learn']
+
+    },
+    {
+        title:'Ernst and Young, Bangalore',
+        description:`I've developed a novel approach to improve multi-class blood cancer detection and treatment. By combining deep CNN learning algorithms with REST API, my system accurately predicts cancer subtypes, enabling early detection and timely interventions. A user-friendly chatbot interface integrates with a drug discovery module, identifying personalized treatment options. 
+        This innovative approach has the potential to significantly improve blood cancer outcomes, ultimately saving lives.`,
+        date:'July 2023 - April 2024',
+        role:'Senior Analyst',
+        tech:['Python3','Flask','REST API','JavaScript','TensorFlow','sklearn','PyTorch']
+
+    },
+    {
+        title:'Ernst and Young, Bangalore',
+        description:`I've developed a novel approach to improve multi-class blood cancer detection and treatment. By combining deep CNN learning algorithms with REST API, my system accurately predicts cancer subtypes, enabling early detection and timely interventions. A user-friendly chatbot interface integrates with a drug discovery module, identifying personalized treatment options. 
+        This innovative approach has the potential to significantly improve blood cancer outcomes, ultimately saving lives.`,
+        date:'Feb 2023 - July 2023',
+        role:'Intern',
+        tech:['Python3','Flask','REST API','JavaScript','TensorFlow','sklearn','PyTorch']
+
+    }
+]
