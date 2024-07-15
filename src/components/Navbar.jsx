@@ -1,7 +1,15 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useState, useEffect, useRef } from "react";
- 
+
+const BorderSpan = () => (
+  <>
+    <span className="ease absolute left-0 top-0 h-0 w-0 border-t-2 border-violet-600 rounded-tl-md transition-all duration-200 group-hover:w-full"></span>
+    <span className="ease absolute right-0 top-0 h-0 w-0 border-r-2 border-violet-600 rounded-tr-md transition-all duration-200 group-hover:h-full"></span>
+    <span className="ease absolute bottom-0 right-0 h-0 w-0 border-b-2 border-violet-600 rounded-br-md transition-all duration-200 group-hover:w-full"></span>
+    <span className="ease absolute bottom-0 left-0 h-0 w-0 border-l-2 border-violet-600 rounded-bl-md transition-all duration-200 group-hover:h-full"></span>
+  </>
+);
 const Navbar = () => {
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef(null);
@@ -29,12 +37,12 @@ const Navbar = () => {
       >
         <div className="flex flex-shrink-0 items-center">
           <Link to="/">
-          <h1 className="text-2xl font-bold text-gray-300  hover:text-gray-700 group">S2/IO
-          <div className="bg-gray-500 h-[1.2px] w-0 group-hover:w-full transition-all duration-200"></div>
-          </h1>
-        
+            <h1 className="text-2xl font-bold text-gray-300  hover:text-gray-700 group">S2/IO
+              <div className="bg-gray-500 h-[1.2px] w-0 group-hover:w-full transition-all duration-200"></div>
+            </h1>
+
           </Link>
-        
+
         </div>
         <div className="hidden md:flex items-center justify-end mt-3">
           <ul className="flex ml-auto flex-wrap justify-end">
@@ -43,44 +51,38 @@ const Navbar = () => {
                 Resume
               </a>
             </li>
+            {/* <li className="mr-2">
+              <Link to="/experience" className="group relative overflow-hidden  text-lg font-medium text-gray-300 hover:text-gray-700  px-4 py-3">
+                <BorderSpan/>
+                Experience
+              </Link>
+            </li> */}
             <li className="mr-2">
-            <Link to="/contact" className="group relative overflow-hidden  text-lg font-medium text-gray-300 hover:text-gray-700  px-4 py-3">
-  <span className="ease absolute left-0 top-0 h-0 w-0 border-t-2 border-violet-600 rounded-tl-md transition-all duration-200 group-hover:w-full"></span>
-  <span className="ease absolute right-0 top-0 h-0 w-0 border-r-2 border-violet-600 rounded-tr-md transition-all duration-200 group-hover:h-full"></span>
-  <span className="ease absolute bottom-0 right-0 h-0 w-0 border-b-2 border-violet-600 rounded-br-md transition-all duration-200 group-hover:w-full"></span>
-  <span className="ease absolute bottom-0 left-0 h-0 w-0 border-l-2 border-violet-600 rounded-bl-md transition-all duration-200 group-hover:h-full"></span>
-  Contact
-</Link>
-</li>
-<li className="mr-2">
-  <Link to="/skills" className="group relative overflow-hidden text-lg font-medium text-gray-300 hover:text-gray-700  px-4 py-3">
-    <span className="ease absolute left-0 top-0 h-0 w-0 border-t-2 border-violet-600 transition-all duration-200 group-hover:w-full"></span>
-    <span className="ease absolute right-0 top-0 h-0 w-0 border-r-2 border-violet-600 transition-all duration-200 group-hover:h-full"></span>
-    <span className="ease absolute bottom-0 right-0 h-0 w-0 border-b-2 border-violet-600 transition-all duration-200 group-hover:w-full"></span>
-    <span className="ease absolute bottom-0 left-0 h-0 w-0 border-l-2 border-violet-600 transition-all duration-200 group-hover:h-full"></span>
-    Skills
-  </Link>
-</li>
-<li className="mr-2">
-  <Link to="/about" className="group relative text-lg font-medium text-gray-300 hover:text-gray-700  px-4 py-3">
-    <span className="ease absolute left-0 top-0 h-0 w-0 border-t-2 border-violet-600 transition-all duration-200 group-hover:w-full"></span>
-    <span className="ease absolute right-0 top-0 h-0 w-0 border-r-2 border-violet-600 transition-all duration-200 group-hover:h-full"></span>
-    <span className="ease absolute bottom-0 right-0 h-0 w-0 border-b-2 border-violet-600 transition-all duration-200 group-hover:w-full"></span>
-    <span className="ease absolute bottom-0 left-0 h-0 w-0 border-l-2 border-violet-600 transition-all duration-200 group-hover:h-full"></span>
-    About
-  </Link>
-</li>
-<li className="mr-2">
-  <Link to="/projects" className="group relative overflow-hidden  text-lg font-medium text-gray-300 hover:text-gray-700  px-4 py-3">
-    <span className="ease absolute left-0 top-0 h-0 w-0 border-t-2 border-violet-600 transition-all duration-200 group-hover:w-full"></span>
-    <span className="ease absolute right-0 top-0 h-0 w-0 border-r-2 border-violet-600 transition-all duration-200 group-hover:h-full"></span>
-    <span className="ease absolute bottom-0 right-0 h-0 w-0 border-b-2 border-violet-600 transition-all duration-200 group-hover:w-full"></span>
-    <span className="ease absolute bottom-0 left-0 h-0 w-0 border-l-2 border-violet-600 transition-all duration-200 group-hover:h-full"></span>
-    Projects
-  </Link>
-</li>
-{/* Coming soon......😉 */}
-{/* <li className="mr-2">
+              <Link to="/contact" className="group relative overflow-hidden  text-lg font-medium text-gray-300 hover:text-gray-700  px-4 py-3">
+                <BorderSpan/>
+                Contact
+              </Link>
+            </li>
+            <li className="mr-2">
+              <Link to="/skills" className="group relative overflow-hidden text-lg font-medium text-gray-300 hover:text-gray-700  px-4 py-3">
+                <BorderSpan/>
+                Skills
+              </Link>
+            </li>
+            <li className="mr-2">
+              <Link to="/about" className="group relative text-lg font-medium text-gray-300 hover:text-gray-700  px-4 py-3">
+                <BorderSpan/>
+                About
+              </Link>
+            </li>
+            <li className="mr-2">
+              <Link to="/projects" className="group relative overflow-hidden  text-lg font-medium text-gray-300 hover:text-gray-700  px-4 py-3">
+                <BorderSpan/>
+                Projects
+              </Link>
+            </li>
+            {/* Coming soon......😉 */}
+            {/* <li className="mr-2">
   <Link to="/blog" className="group relative overflow-hidden  text-lg font-medium text-gray-300 hover:text-gray-700  px-4 py-3">
     <span className="ease absolute left-0 top-0 h-0 w-0 border-t-2 border-violet-600 transition-all duration-200 group-hover:w-full"></span>
     <span className="ease absolute right-0 top-0 h-0 w-0 border-r-2 border-violet-600 transition-all duration-200 group-hover:h-full"></span>
@@ -112,7 +114,7 @@ const Navbar = () => {
                   Resume
                 </a>
               </li>
-             
+
               <li className="px-4 py-2 hover:bg-gray-100">
                 <Link to="/contact" className="text-lg font-medium text-gray-600 hover:text-gray-900">
                   Contact
