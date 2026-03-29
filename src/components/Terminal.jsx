@@ -16,7 +16,7 @@ const container = (delay) => ({
 const Terminal = ({ title }) => {
   const { displayText: nameText } = useTypewriter('Sharath Sunil', 80, 300);
   const { displayText: taglineText, isComplete: taglineDone } = useTypewriter(
-    'Cybersecurity Enthusiast | Developer | Human Being',
+    'Cybersecurity | Software Engineer | Human Being',
     40,
     1500
   );
