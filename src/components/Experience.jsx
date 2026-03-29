@@ -1,260 +1,256 @@
-import React, { useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Helmet } from 'react-helmet';
-import { motion, useScroll, useTransform, useInView, useReducedMotion } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { EXPERIENCE } from '../constants';
 
-/* ── Animated timeline node ── */
-const TimelineNode = ({ index, isInView, shouldReduceMotion }) => {
-  const colors = ['#00ff41', '#00d4ff', '#b967ff'];
-  const color = colors[index % colors.length];
+/* ── Accent color cycling ── */
+const ACCENT_COLORS = [
+  { name: 'neon-green', hex: '#00ff41' },
+  { name: 'neon-cyan',  hex: '#00d4ff' },
+  { name: 'neon-purple', hex: '#b967ff' },
+];
+
+/* ── 3D Flip Card ── */
+const FlipCard = ({ exp, index, isVisible, shouldReduceMotion }) => {
+  const [isFlipped, setIsFlipped] = useState(false);
+  const accent = ACCENT_COLORS[index % ACCENT_COLORS.length];
+  const delay = index * 0.15;
 
   return (
-    <div className="absolute left-4 md:left-1/2 md:-translate-x-1/2 top-6 z-20">
-      {/* Outer pulse ring */}
-      {!shouldReduceMotion && (
-        <motion.div
-          className="absolute -inset-3 rounded-full"
-          style={{ border: `1px solid ${color}` }}
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={isInView ? {
-            scale: [0.8, 1.8, 0.8],
-            opacity: [0.6, 0, 0.6],
-          } : {}}
-          transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
-        />
-      )}
-      {/* Second pulse ring (offset timing) */}
-      {!shouldReduceMotion && (
-        <motion.div
-          className="absolute -inset-2 rounded-full"
-          style={{ border: `1px solid ${color}` }}
-          initial={{ scale: 1, opacity: 0 }}
-          animate={isInView ? {
-            scale: [1, 1.5, 1],
-            opacity: [0.4, 0, 0.4],
-          } : {}}
-          transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
-        />
-      )}
-      {/* Core dot */}
-      <motion.div
-        className="w-4 h-4 rounded-full relative"
-        style={{ backgroundColor: color, boxShadow: `0 0 12px ${color}, 0 0 30px ${color}40` }}
-        initial={{ scale: 0 }}
-        animate={isInView ? { scale: 1 } : { scale: 0 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 15, delay: 0.1 }}
+    <motion.div
+      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 60, scale: 0.93 }}
+      animate={
+        isVisible
+          ? shouldReduceMotion
+            ? { opacity: 1 }
+            : { opacity: 1, y: 0, scale: 1 }
+          : {}
+      }
+      transition={{
+        duration: 0.7,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      style={{ perspective: '1200px', height: '400px' }}
+      className="cursor-pointer"
+      onMouseEnter={() => setIsFlipped(true)}
+      onMouseLeave={() => setIsFlipped(false)}
+      onClick={() => setIsFlipped((f) => !f)}
+    >
+      <div
+        className="relative w-full h-full"
+        style={{
+          transformStyle: 'preserve-3d',
+          transition: 'transform 0.7s cubic-bezier(0.4, 0.0, 0.2, 1)',
+          transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
+        }}
       >
-        {/* Inner glow */}
+        {/* ═══════ FRONT FACE ═══════ */}
         <div
-          className="absolute inset-1 rounded-full"
-          style={{ backgroundColor: '#fff', opacity: 0.4 }}
-        />
-      </motion.div>
-    </div>
-  );
-};
-
-/* ── Data stream particles along connector line ── */
-const DataStream = ({ direction, isInView, shouldReduceMotion }) => {
-  if (shouldReduceMotion) return null;
-  const isRight = direction === 'right';
-
-  return (
-    <div className={`hidden md:block absolute top-[26px] h-[2px] overflow-hidden ${
-      isRight ? 'left-[calc(50%+10px)]' : 'right-[calc(50%+10px)]'
-    }`} style={{ width: '40px' }}>
-      {/* Base line */}
-      <div className="absolute inset-0 bg-gradient-to-r from-neon-green/20 to-neon-cyan/10" />
-      {/* Travelling particle */}
-      {isInView && (
-        <motion.div
-          className="absolute top-0 h-full w-3 rounded-full"
+          className="absolute inset-0 rounded-lg overflow-hidden"
           style={{
-            background: 'linear-gradient(90deg, transparent, #00ff41, transparent)',
-            boxShadow: '0 0 6px #00ff41',
+            backfaceVisibility: 'hidden',
+            WebkitBackfaceVisibility: 'hidden',
+            background: 'rgba(10, 10, 15, 0.85)',
+            backdropFilter: 'blur(12px)',
+            border: `1px solid ${accent.hex}33`,
+            boxShadow: `0 0 12px ${accent.hex}22, 0 0 24px ${accent.hex}11`,
           }}
-          initial={{ x: isRight ? -12 : 52 }}
-          animate={{ x: isRight ? 52 : -12 }}
-          transition={{ duration: 1.2, repeat: Infinity, ease: 'linear', repeatDelay: 0.5 }}
-        />
-      )}
-    </div>
-  );
-};
-
-/* ── Single experience card with parallax ── */
-const ExperienceCard = ({ exp, index, shouldReduceMotion }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: false, margin: '-100px' });
-  const isEven = index % 2 === 0;
-
-  // Parallax: each card moves at a slightly different rate
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start'],
-  });
-  const parallaxY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    shouldReduceMotion ? [0, 0] : [30 + index * 10, -30 - index * 10]
-  );
-
-  const accentColors = ['neon-green', 'neon-cyan', 'neon-purple'];
-  const accent = accentColors[index % accentColors.length];
-
-  return (
-    <div ref={ref} className={`relative flex ${isEven ? 'md:justify-end' : 'md:justify-start'} pl-14 md:pl-0`}>
-
-      {/* Timeline node */}
-      <TimelineNode index={index} isInView={isInView} shouldReduceMotion={shouldReduceMotion} />
-
-      {/* Data stream connector */}
-      <DataStream direction={isEven ? 'left' : 'right'} isInView={isInView} shouldReduceMotion={shouldReduceMotion} />
-
-      {/* Card with parallax */}
-      <motion.div
-        style={{ y: parallaxY }}
-        className="w-full md:w-[45%]"
-      >
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: isEven ? 80 : -80, scale: 0.95 }}
-          animate={isInView
-            ? (shouldReduceMotion ? { opacity: 1 } : { opacity: 1, x: 0, scale: 1 })
-            : (shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: isEven ? 80 : -80, scale: 0.95 })
-          }
-          transition={{ duration: 0.7, delay: 0.15, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="group relative"
         >
-          {/* Hover glow effect */}
-          <div className={`absolute -inset-[1px] rounded-lg bg-gradient-to-r from-${accent}/0 via-${accent}/0 to-${accent}/0 group-hover:from-${accent}/20 group-hover:via-${accent}/5 group-hover:to-${accent}/20 transition-all duration-500 blur-sm`} />
+          {/* Scanline sweep */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-lg">
+            <div
+              className="absolute left-0 w-full h-[3px] animate-scan-line"
+              style={{
+                background: `linear-gradient(90deg, transparent, ${accent.hex}30, transparent)`,
+              }}
+            />
+          </div>
 
-          <div className="relative cyber-card rounded-lg p-6 overflow-hidden">
-            {/* Corner accent */}
-            <div className={`absolute top-0 right-0 w-16 h-16 opacity-0 group-hover:opacity-100 transition-opacity duration-500`}>
-              <div className={`absolute top-0 right-0 w-full h-[1px] bg-gradient-to-l from-${accent}/60 to-transparent`} />
-              <div className={`absolute top-0 right-0 h-full w-[1px] bg-gradient-to-b from-${accent}/60 to-transparent`} />
-            </div>
+          {/* Corner accents */}
+          <div
+            className="absolute top-0 left-0 w-10 h-10 pointer-events-none"
+            style={{
+              borderTop: `2px solid ${accent.hex}`,
+              borderLeft: `2px solid ${accent.hex}`,
+              borderRadius: '8px 0 0 0',
+            }}
+          />
+          <div
+            className="absolute bottom-0 right-0 w-10 h-10 pointer-events-none"
+            style={{
+              borderBottom: `2px solid ${accent.hex}`,
+              borderRight: `2px solid ${accent.hex}`,
+              borderRadius: '0 0 8px 0',
+            }}
+          />
 
-            {/* Terminal-style header */}
-            <div className="flex items-center gap-2 mb-3">
-              <span className="font-mono text-[10px] text-gray-600 tracking-widest uppercase">
-                {isEven ? 'sys' : 'usr'}@career ~
+          {/* Neon glow blob */}
+          <div
+            className="absolute -top-12 -right-12 w-44 h-44 rounded-full pointer-events-none"
+            style={{
+              background: `${accent.hex}12`,
+              filter: 'blur(50px)',
+            }}
+          />
+
+          <div className="relative z-10 p-8 flex flex-col justify-between h-full">
+            <div>
+              {/* Terminal prefix */}
+              <span className="font-mono text-[10px] text-gray-600 tracking-widest uppercase block mb-3">
+                {index % 2 === 0 ? 'sys' : 'usr'}@career ~
               </span>
-            </div>
 
-            {/* Date badge */}
-            <motion.div
-              initial={{ width: 0 }}
-              animate={isInView ? { width: 'auto' } : { width: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="inline-flex items-center gap-2 mb-2 overflow-hidden"
-            >
-              <span className={`font-mono text-xs px-3 py-1 rounded-full border border-${accent}/30 text-${accent} bg-${accent}/5 whitespace-nowrap`}>
-                {exp.date}
-              </span>
-            </motion.div>
-
-            {/* Title & Role */}
-            <h2 className="text-xl font-bold font-mono text-gray-200 group-hover:text-white transition-colors duration-300 mb-1">
-              {exp.title}
-            </h2>
-            <div className="flex items-center gap-2 mb-3">
-              <span className={`font-mono text-sm text-${accent}`}>{exp.role}</span>
-              <motion.span
-                className={`h-[1px] bg-${accent}/40`}
-                initial={{ width: 0 }}
-                animate={isInView ? { width: 60 } : { width: 0 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-              />
-            </div>
-
-            {/* Divider with animated scan */}
-            <div className="relative w-full h-[1px] my-3 overflow-hidden">
-              <div className={`absolute inset-0 bg-gradient-to-r from-${accent}/30 via-${accent}/10 to-transparent`} />
-              {!shouldReduceMotion && isInView && (
-                <motion.div
-                  className="absolute top-0 h-full w-8"
+              {/* Date badge */}
+              <div
+                className="inline-flex items-center gap-2 mb-5"
+              >
+                <span
+                  className="font-mono text-xs px-3 py-1 rounded uppercase tracking-wider"
                   style={{
-                    background: `linear-gradient(90deg, transparent, ${accent === 'neon-green' ? '#00ff41' : accent === 'neon-cyan' ? '#00d4ff' : '#b967ff'}, transparent)`,
+                    color: accent.hex,
+                    background: `${accent.hex}12`,
+                    border: `1px solid ${accent.hex}33`,
                   }}
-                  initial={{ x: '-100%' }}
-                  animate={{ x: '500%' }}
-                  transition={{ duration: 2, repeat: Infinity, ease: 'linear', repeatDelay: 1 }}
-                />
-              )}
+                >
+                  {exp.date}
+                </span>
+              </div>
+
+              {/* Title */}
+              <h3
+                className="text-xl font-bold font-mono text-gray-200 mb-2 leading-tight"
+                style={{ textShadow: `0 0 20px ${accent.hex}44` }}
+              >
+                {exp.title}
+              </h3>
+
+              {/* Role */}
+              <p
+                className="font-mono text-sm mb-4 animate-flicker"
+                style={{ color: accent.hex }}
+              >
+                {'// '}{exp.role}
+              </p>
+
+              {/* Summary */}
+              <p className="text-sm text-gray-400 leading-relaxed line-clamp-3">
+                {exp.description}
+              </p>
             </div>
+
+            {/* Hover hint */}
+            <div
+              className="flex items-center gap-2 font-mono text-xs tracking-wider"
+              style={{ color: accent.hex, opacity: 0.6 }}
+            >
+              <span>{'>'} HOVER_TO_REVEAL</span>
+              <motion.span
+                animate={{ x: [0, 4, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                ▸
+              </motion.span>
+            </div>
+          </div>
+        </div>
+
+        {/* ═══════ BACK FACE ═══════ */}
+        <div
+          className="absolute inset-0 rounded-lg overflow-hidden"
+          style={{
+            backfaceVisibility: 'hidden',
+            WebkitBackfaceVisibility: 'hidden',
+            transform: 'rotateY(180deg)',
+            background: `linear-gradient(160deg, ${accent.hex}10, rgba(10, 10, 15, 0.92))`,
+            backdropFilter: 'blur(12px)',
+            border: `1px solid ${accent.hex}55`,
+            boxShadow: `0 0 20px ${accent.hex}33, inset 0 0 40px ${accent.hex}08`,
+          }}
+        >
+          {/* Scanline */}
+          <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-lg">
+            <div
+              className="absolute left-0 w-full h-[3px] animate-scan-line"
+              style={{
+                background: `linear-gradient(90deg, transparent, ${accent.hex}30, transparent)`,
+              }}
+            />
+          </div>
+
+          {/* Glow blob */}
+          <div
+            className="absolute -bottom-10 -left-10 w-44 h-44 rounded-full pointer-events-none"
+            style={{
+              background: `${accent.hex}15`,
+              filter: 'blur(60px)',
+            }}
+          />
+
+          <div className="relative z-10 p-8 flex flex-col justify-center h-full">
+            <h4
+              className="font-mono text-xs font-semibold uppercase tracking-[3px] mb-2"
+              style={{ color: accent.hex }}
+            >
+              {'>'} KEY_DETAILS
+            </h4>
+            <h3
+              className="text-lg font-bold font-mono text-white mb-2"
+              style={{ textShadow: `0 0 15px ${accent.hex}44` }}
+            >
+              {exp.role} @ {exp.title}
+            </h3>
 
             {/* Description */}
-            <motion.p
-              className="text-sm text-gray-400 leading-relaxed mb-4"
-              initial={{ opacity: 0 }}
-              animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-            >
+            <p className="text-sm text-gray-400 leading-relaxed mb-5">
               {exp.description}
-            </motion.p>
+            </p>
 
-            {/* Tech stack - staggered reveal */}
-            <div className="flex flex-wrap gap-2 mb-2">
+            {/* Tech stack */}
+            <div className="flex flex-wrap gap-2 mb-4">
               {exp.tech.map((tech, i) => (
-                <motion.span
+                <span
                   key={i}
-                  initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
-                  animate={isInView
-                    ? (shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 })
-                    : (shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 })
-                  }
-                  transition={{ duration: 0.3, delay: 0.6 + i * 0.07 }}
-                  className={`font-mono text-xs px-2.5 py-1 rounded border border-${accent}/20 text-${accent}/80 bg-${accent}/5 hover:bg-${accent}/15 hover:border-${accent}/50 transition-all duration-200 cursor-default`}
+                  className="font-mono text-xs px-2.5 py-1 rounded transition-all duration-200 cursor-default"
+                  style={{
+                    color: `${accent.hex}cc`,
+                    background: `${accent.hex}10`,
+                    border: `1px solid ${accent.hex}30`,
+                  }}
                 >
                   {tech}
-                </motion.span>
+                </span>
               ))}
             </div>
 
-            {/* Read more link */}
+            {/* Link if available */}
             {exp.url && (
-              <motion.a
+              <a
                 href={exp.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 mt-2 font-mono text-sm text-${accent} hover:text-white transition-colors group/link`}
-                initial={{ opacity: 0 }}
-                animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-                transition={{ duration: 0.3, delay: 0.8 }}
+                className="inline-flex items-center gap-2 font-mono text-sm hover:text-white transition-colors"
+                style={{ color: accent.hex }}
               >
-                <span className="opacity-50 group-hover/link:opacity-100">&gt;</span>
-                Read more
-                <motion.span
-                  className="inline-block"
-                  animate={isInView ? { x: [0, 4, 0] } : {}}
-                  transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  &rarr;
-                </motion.span>
-              </motion.a>
+                <span className="opacity-50">{'>'}</span>
+                Read more →
+              </a>
             )}
           </div>
-        </motion.div>
-      </motion.div>
-    </div>
+        </div>
+      </div>
+    </motion.div>
   );
 };
 
-/* ── Main Experience component ── */
+/* ── Main Experience section ── */
 const Experience = () => {
   const shouldReduceMotion = useReducedMotion();
-  const containerRef = useRef(null);
-
-  // Animate the timeline spine height based on scroll progress
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start center', 'end center'],
-  });
-  const spineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, margin: '-80px' });
 
   return (
-    <div className="relative max-w-5xl mx-auto pb-16" ref={containerRef}>
+    <div className="relative max-w-6xl mx-auto pb-16" ref={sectionRef}>
       <Helmet>
         <title>Sharath Sunil | Experience</title>
       </Helmet>
@@ -266,54 +262,35 @@ const Experience = () => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
       >
-        <span className="font-mono text-sm text-neon-green">// experience</span>
-        <h1 className="text-3xl md:text-4xl font-mono font-bold mt-2 neon-text-cyan">Work History</h1>
-        <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-neon-cyan to-transparent mx-auto mt-4"></div>
+        <span className="font-mono text-sm text-neon-green animate-flicker">
+          {'// experience'}
+        </span>
+        <h1
+          className="text-3xl md:text-4xl font-mono font-bold mt-2 neon-text-cyan glitch"
+          data-text="Work History"
+        >
+          Work History
+        </h1>
+        <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-neon-cyan to-transparent mx-auto mt-4" />
         <p className="font-mono text-xs text-gray-600 mt-3">
-          $ cat /var/log/career.log
+          $ cat /var/log/career.log | {'>'} hover or tap a card to flip
         </p>
       </motion.div>
 
-      {/* Timeline spine */}
-      <div className="absolute left-4 md:left-1/2 md:transform md:-translate-x-1/2 top-40 bottom-16 w-[1px]">
-        {/* Background track */}
-        <div className="absolute inset-0 bg-gray-800/30" />
-        {/* Animated fill that grows with scroll */}
-        <motion.div
-          className="absolute top-0 left-0 w-full origin-top"
-          style={{
-            height: shouldReduceMotion ? '100%' : spineHeight,
-            background: 'linear-gradient(to bottom, #00ff41, #00d4ff, #b967ff)',
-            boxShadow: '0 0 8px rgba(0, 255, 65, 0.4), 0 0 20px rgba(0, 212, 255, 0.2)',
-          }}
-        />
-        {/* Travelling energy pulse */}
-        {!shouldReduceMotion && (
-          <motion.div
-            className="absolute left-[-2px] w-[5px] h-8 rounded-full"
-            style={{
-              background: 'linear-gradient(to bottom, transparent, #00ff41, #00d4ff, transparent)',
-              boxShadow: '0 0 12px #00ff41, 0 0 25px #00d4ff',
-            }}
-            animate={{ top: ['-5%', '105%'] }}
-            transition={{ duration: 3, repeat: Infinity, ease: 'linear', repeatDelay: 1 }}
-          />
-        )}
-      </div>
-
-      {/* Experience cards */}
-      <div className="flex flex-col gap-16 relative">
+      {/* Card grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {EXPERIENCE.map((exp, index) => (
-          <ExperienceCard
+          <FlipCard
             key={index}
             exp={exp}
             index={index}
+            isVisible={isInView}
             shouldReduceMotion={shouldReduceMotion}
           />
         ))}
       </div>
 
-      {/* Timeline end marker */}
+      {/* Bottom status */}
       <motion.div
         className="flex justify-center mt-12"
         initial={{ opacity: 0 }}
