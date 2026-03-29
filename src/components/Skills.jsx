@@ -19,11 +19,11 @@ const SKILL_CATEGORIES = [
     accentName: 'neon-green',
     skills: [
       { Icon: RiReactjsFill, label: 'React', level: 'Expert' },
-      { Icon: DiDjango, label: 'Django', level: 'Advanced' },
+      { Icon: DiDjango, label: 'Spring Boot', level: 'Advanced' },
       { Icon: SiExpress, label: 'Express', level: 'Advanced' },
       { Icon: FaNode, label: 'Node.js', level: 'Expert' },
       { Icon: DiMongodb, label: 'MongoDB', level: 'Advanced' },
-      { Icon: RiNextjsFill, label: 'Next.js', level: 'Intermediate' },
+      { Icon: RiNextjsFill, label: 'MySQL', level: 'Intermediate' },
     ],
   },
   {
