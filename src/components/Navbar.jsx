@@ -64,6 +64,7 @@ const Navbar = () => {
             </li>
             <li><NavLink to="/contact">Contact</NavLink></li>
             <li><NavLink to="/skills">Skills</NavLink></li>
+            <li><NavLink to="/experience">Experience</NavLink></li>
             <li><NavLink to="/about">About</NavLink></li>
             <li><NavLink to="/projects">Projects</NavLink></li>
           </ul>
@@ -102,6 +103,7 @@ const Navbar = () => {
               </li>
               {[
                 { to: '/contact', label: 'Contact' },
+                { to: '/experience', label: 'Experience' },
                 { to: '/about', label: 'About' },
                 { to: '/projects', label: 'Projects' },
                 { to: '/skills', label: 'Skills' },
