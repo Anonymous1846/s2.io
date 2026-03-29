@@ -3,7 +3,7 @@ export const INTRO = {
     with a passion for computer science. With a strong educational background in Master's and
      Bachelor's degrees from Amrita Vishwa Vidyapeetham, I've developed a solid foundation in 
      cybersecurity, OSINT, and web development.`,
-    continous_learning:`As a lifelong student, I'm committed to staying updated with the latest trends and technologies in the cybersecurity industry. 
+    continuous_learning:`As a lifelong student, I'm committed to staying updated with the latest trends and technologies in the cybersecurity industry. 
 I'm always looking for opportunities to expand my knowledge and skills, ensuring that my expertise remains current and effective.`
 }
 

@@ -5,190 +5,102 @@ import { DiDjango, DiMongodb } from "react-icons/di";
 import { IoLogoJavascript } from "react-icons/io";
 import { FaGitAlt } from "react-icons/fa6";
 import { VscVscode } from "react-icons/vsc";
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Helmet } from "react-helmet";
 
+const ANIMATION_DELAY_STEP = 0.08;
+
+const SkillIcon = ({ Icon, label, index, shouldReduceMotion, accentColor = 'green' }) => {
+  const colors = {
+    green: { border: 'border-neon-green/30', hover: 'hover:border-neon-green hover:shadow-neon-green', text: 'group-hover:text-neon-green' },
+    cyan: { border: 'border-neon-cyan/30', hover: 'hover:border-neon-cyan hover:shadow-neon-cyan', text: 'group-hover:text-neon-cyan' },
+    purple: { border: 'border-neon-purple/30', hover: 'hover:border-neon-purple hover:shadow-neon-purple', text: 'group-hover:text-neon-purple' },
+  };
+  const c = colors[accentColor];
+
+  return (
+    <motion.div
+      initial={shouldReduceMotion ? { opacity: 0 } : { y: 30, opacity: 0 }}
+      animate={shouldReduceMotion ? { opacity: 1 } : { y: 0, opacity: 1 }}
+      transition={{ duration: 0.4, ease: 'easeOut', delay: index * ANIMATION_DELAY_STEP }}
+      className="group"
+    >
+      <div className={`rounded-xl border ${c.border} ${c.hover} bg-neon-dark/60 p-5 transition-all duration-300 flex flex-col items-center gap-2`}>
+        <Icon className={`text-4xl text-gray-400 ${c.text} transition-colors duration-300`} aria-hidden="true" />
+        {label && <span className="text-xs font-mono text-gray-500 group-hover:text-gray-300 transition-colors">{label}</span>}
+      </div>
+    </motion.div>
+  );
+};
+
+const SectionHeader = ({ children, prefix }) => (
+  <div className="my-10 text-center">
+    <span className="font-mono text-sm text-neon-green">{prefix}</span>
+    <h2 className="text-3xl font-mono font-bold mt-1 neon-text-cyan">{children}</h2>
+    <div className="w-20 h-[1px] bg-gradient-to-r from-transparent via-neon-cyan to-transparent mx-auto mt-3"></div>
+  </div>
+);
+
 const Skills = () => {
+  const shouldReduceMotion = useReducedMotion();
+
+  const webDevSkills = [
+    { Icon: RiReactjsFill, label: 'React' },
+    { Icon: DiDjango, label: 'Django' },
+    { Icon: SiExpress, label: 'Express' },
+    { Icon: FaNode, label: 'Node.js' },
+    { Icon: DiMongodb, label: 'MongoDB' },
+    { Icon: RiNextjsFill, label: 'Next.js' },
+  ];
+
+  const cyberSkills = [
+    { Icon: SiBurpsuite, label: 'Burp Suite' },
+    { Icon: SiKalilinux, label: 'Kali Linux' },
+  ];
+
+  const toolSkills = [
+    { Icon: FaPython, label: 'Python' },
+    { Icon: IoLogoJavascript, label: 'JavaScript' },
+    { Icon: SiGnubash, label: 'Bash' },
+    { Icon: FaGitAlt, label: 'Git' },
+    { Icon: VscVscode, label: 'VS Code' },
+    { Icon: FaLinux, label: 'Linux' },
+  ];
+
   return (
     <div>
       <Helmet>
         <title>Sharath Sunil | Skills</title>
       </Helmet>
-      <div
-        className="border-b border-r border-gray-80 pb-4"
-        style={{
-          boxShadow: "0px 2px 10px rgba(31, 41, 55, 0.2), 0px 4px 4px rgba(0, 0, 0, 0.05)",
-          borderImage: "linear-gradient(to top left,rgba(0, 0, 0, 0.1) , rgba(199, 199, 199, 0.3)) 1",
-        }}
-      >
-        <h1 className="my-10 text-center text-4xl">Web Development</h1>
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <motion.div
-            initial={{ x: -200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'easeInOut' }}
-            whileHover={{ y: -10, transition: { duration: 0.2 } }}
-          >
-            <div className="rounded-2xl border-2 border-neutral-500 p-4">
-              <RiReactjsFill className="text-4xl text-white" />
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ x: -200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'easeInOut', delay: 0.1 }}
-            whileHover={{ y: -10, transition: { duration: 0.2 } }}
-          >
-            <div className="rounded-2xl border-2 border-neutral-500 p-4">
-              <DiDjango className="text-4xl text-white" />
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ x: -200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'easeInOut', delay: 0.2 }}
-            whileHover={{ y: -10, transition: { duration: 0.2 } }}
-          >
-            <div className="rounded-2xl border-2 border-neutral-500 p-4">
-              <SiExpress className="text-4xl text-white" />
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ x: -200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'easeInOut', delay: 0.3 }}
-            whileHover={{ y: -10, transition: { duration: 0.2 } }}
-          >
-            <div className="rounded-2xl border-2 border-neutral-500 p-4">
-              <FaNode className="text-4xl text-white" />
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ x: -200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'easeInOut', delay: 0.4 }}
-            whileHover={{ y: -10, transition: { duration: 0.2 } }}
-          >
-            <div className="rounded-2xl border-2 border-neutral-500 p-4">
-              <DiMongodb className="text-4xl text-white" />
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ x: -200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'easeInOut', delay: 0.5 }}
-            whileHover={{ y: -10, transition: { duration: 0.2 } }}
-          >
-            <div className="rounded-2xl border-2 border-neutral-500 p-4">
-              <RiNextjsFill className="text-4xl text-white" />
-            </div>
-          </motion.div>
+
+      <div className="cyber-card rounded-lg p-6 mb-6">
+        <SectionHeader prefix="// 01">Web Development</SectionHeader>
+        <div className="flex flex-wrap items-center justify-center gap-5">
+          {webDevSkills.map((skill, i) => (
+            <SkillIcon key={i} {...skill} index={i} shouldReduceMotion={shouldReduceMotion} accentColor="green" />
+          ))}
         </div>
       </div>
-      <div
-        className="border-b border-r border-gray-80 pb-4"
-        style={{
-          boxShadow: "0px 0px 10px rgba(31, 41, 55, 0.1), 0px 2px 1px rgba(0, 0, 0, 0.05)",
-          borderImage: "linear-gradient(to top left,rgba(0, 0, 0, 0.1) , rgba(199, 199, 199, 0.3)) 1",
-        }}
-      >
-        <h1 className="my-10 text-center text-4xl ">Cyber Security</h1>
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <motion.div
-            initial={{ x: 200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'easeInOut' }}
-            whileHover={{ y: -10, transition: { duration: 0.2 } }}
-          >
-            <div className="rounded-2xl border-2 border-neutral-500 p-4">
-              <SiBurpsuite className="text-4xl text-white" />
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ x: 200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'easeInOut', delay: 0.1 }}
-            whileHover={{ y: -10, transition: { duration: 0.2 } }}
-          >
-            <div className="rounded-2xl border-2 border-neutral-500 p-4">
-              <SiKalilinux className="text-4xl text-white" />
-            </div>
-          </motion.div>
+
+      <div className="cyber-card rounded-lg p-6 mb-6">
+        <SectionHeader prefix="// 02">Cyber Security</SectionHeader>
+        <div className="flex flex-wrap items-center justify-center gap-5">
+          {cyberSkills.map((skill, i) => (
+            <SkillIcon key={i} {...skill} index={i} shouldReduceMotion={shouldReduceMotion} accentColor="purple" />
+          ))}
         </div>
       </div>
-      <div
-        className="border-b border-r border-gray-80 pb-4"
-        style={{
-          boxShadow: "0px 0px 10px rgba(31, 41, 55, 0.1), 0px 4px 4px rgba(0, 0, 0, 0.05)",
-          borderImage: "linear-gradient(to top left,rgba(0, 0, 0, 0.1) , rgba(199, 199, 199, 0.3)) 1",
-        }}
-      >
-        <h1 className="my-10 text-center text-4xl">Programming Languages and Tools</h1>
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <motion.div
-            initial={{ x: -200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'easeInOut' }}
-            whileHover={{ y: -10, transition: { duration: 0.2 } }}
-          >
-            <div className="rounded-2xl border-2 border-neutral-500 p-4">
-              <FaPython className="text-4xl text-white" />
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ x: -200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'easeInOut', delay: 0.1 }}
-            whileHover={{ y: -10, transition: { duration: 0.2 } }}
-          >
-            <div className="rounded-2xl border-2 border-neutral-500 p-4">
-              <IoLogoJavascript className="text-4xl text-white" />
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ x: -200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'easeInOut', delay: 0.2 }}
-            whileHover={{ y: -10, transition: { duration: 0.2 } }}
-          >
-            <div className="rounded-2xl border-2 border-neutral-500 p-4">
-              <SiGnubash className="text-4xl text-white" />
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ x: -200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'easeInOut', delay: 0.3 }}
-            whileHover={{ y: -10, transition: { duration: 0.2 } }}
-          >
-            <div className="rounded-2xl border-2 border-neutral-500 p-4">
-              <FaGitAlt className="text-4xl text-white" />
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ x: -200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'easeInOut', delay: 0.4 }}
-            whileHover={{ y: -10, transition: { duration: 0.2 } }}
-          >
-            <div className="rounded-2xl border-2 border-neutral-500 p-4">
-              <VscVscode className="text-4xl text-white" />
-            </div>
-          </motion.div>
-          <motion.div
-            initial={{ x: -200, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.5, ease: 'easeInOut', delay: 0.4 }}
-            whileHover={{ y: -10, transition: { duration: 0.2 } }}
-          >
-            <div className="rounded-2xl border-2 border-neutral-500 p-4">
-              <FaLinux className="text-4xl text-white" />
-            </div>
-          </motion.div>
+
+      <div className="cyber-card rounded-lg p-6">
+        <SectionHeader prefix="// 03">Languages & Tools</SectionHeader>
+        <div className="flex flex-wrap items-center justify-center gap-5">
+          {toolSkills.map((skill, i) => (
+            <SkillIcon key={i} {...skill} index={i} shouldReduceMotion={shouldReduceMotion} accentColor="cyan" />
+          ))}
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default Skills;
