@@ -6,7 +6,7 @@ import Cursor from './components/Cursor';
 import Particles from './components/Particles';
 import ErrorBoundary from './components/ErrorBoundary';
 
-const Terminal = lazy(() => import('./components/Terminal'));
+const Terminal = lazy(() => import('./components/InteractiveTerminal'));
 const Projects = lazy(() => import('./components/Projects'));
 const Skills = lazy(() => import('./components/Skills'));
 const Contact = lazy(() => import('./components/Contact'));
