@@ -1,10 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { SiExpress, SiGnubash, SiKalilinux, SiBurpsuite } from 'react-icons/si';
-import { RiReactjsFill, RiNextjsFill } from 'react-icons/ri';
-import { FaNode, FaLinux, FaPython } from 'react-icons/fa';
-import { DiDjango, DiMongodb } from 'react-icons/di';
+import { SiSpring, SiFlask, SiElasticsearch, SiBurpsuite, SiPostman, SiMysql, SiCplusplus, SiDocker } from 'react-icons/si';
+import { RiReactjsFill, RiShieldKeyholeLine } from 'react-icons/ri';
+import { FaNode, FaLinux, FaPython, FaJava, FaCode, FaLock } from 'react-icons/fa';
 import { IoLogoJavascript } from 'react-icons/io';
-import { FaGitAlt } from 'react-icons/fa6';
 import { VscVscode } from 'react-icons/vsc';
 import { motion, useReducedMotion, useInView } from 'framer-motion';
 import { Helmet } from 'react-helmet';
@@ -12,18 +10,21 @@ import { Helmet } from 'react-helmet';
 /* ─── Skill Data with Proficiency ─── */
 const SKILL_CATEGORIES = [
   {
-    id: 'webdev',
-    label: 'Web Development',
+    id: 'tools',
+    label: 'Languages & Tools',
     prefix: '// 01',
-    accentHex: '#00ff41',
-    accentName: 'neon-green',
+    accentHex: '#00d4ff',
+    accentName: 'neon-cyan',
     skills: [
-      { Icon: RiReactjsFill, label: 'React', level: 'Expert' },
-      { Icon: DiDjango, label: 'Spring Boot', level: 'Advanced' },
-      { Icon: SiExpress, label: 'Express', level: 'Advanced' },
-      { Icon: FaNode, label: 'Node.js', level: 'Expert' },
-      { Icon: DiMongodb, label: 'MongoDB', level: 'Advanced' },
-      { Icon: RiNextjsFill, label: 'MySQL', level: 'Intermediate' },
+      { Icon: FaJava, label: 'Java', level: 'Advanced' },
+      { Icon: SiCplusplus, label: 'C++', level: 'Beginner' },
+      { Icon: FaPython, label: 'Python', level: 'Advanced' },
+      { Icon: IoLogoJavascript, label: 'JavaScript', level: 'Advanced' },
+      { Icon: FaLinux, label: 'Linux', level: 'Intermediate' },
+      { Icon: VscVscode, label: 'VS Code', level: 'Intermediate' },
+      { Icon: SiPostman, label: 'Postman', level: 'Intermediate' },
+      { Icon: SiBurpsuite, label: 'Burp Suite', level: 'Intermediate' },
+      { Icon: SiDocker, label: 'Docker', level: 'Beginner' },
     ],
   },
   {
@@ -33,23 +34,24 @@ const SKILL_CATEGORIES = [
     accentHex: '#b967ff',
     accentName: 'neon-purple',
     skills: [
-      { Icon: SiBurpsuite, label: 'Burp Suite', level: 'Expert' },
-      { Icon: SiKalilinux, label: 'Kali Linux', level: 'Expert' },
+      { Icon: FaLock, label: 'Web App Security', level: 'Intermediate' },
+      { Icon: RiShieldKeyholeLine, label: 'API Security', level: 'Intermediate' },
+      { Icon: FaCode, label: 'Code Review', level: 'Intermediate' },
     ],
   },
   {
-    id: 'tools',
-    label: 'Languages & Tools',
+    id: 'webdev',
+    label: 'Web Development',
     prefix: '// 03',
-    accentHex: '#00d4ff',
-    accentName: 'neon-cyan',
+    accentHex: '#00ff41',
+    accentName: 'neon-green',
     skills: [
-      { Icon: FaPython, label: 'Python', level: 'Expert' },
-      { Icon: IoLogoJavascript, label: 'JavaScript', level: 'Expert' },
-      { Icon: SiGnubash, label: 'Bash', level: 'Advanced' },
-      { Icon: FaGitAlt, label: 'Git', level: 'Advanced' },
-      { Icon: VscVscode, label: 'VS Code', level: 'Expert' },
-      { Icon: FaLinux, label: 'Linux', level: 'Advanced' },
+      { Icon: SiSpring, label: 'Spring', level: 'Intermediate' },
+      { Icon: SiFlask, label: 'Flask', level: 'Intermediate' },
+      { Icon: SiMysql, label: 'MySQL', level: 'Intermediate' },
+      { Icon: SiElasticsearch, label: 'Elasticsearch', level: 'Intermediate' },
+      { Icon: RiReactjsFill, label: 'React', level: 'Intermediate' },
+      { Icon: FaNode, label: 'NodeJS', level: 'Intermediate' },
     ],
   },
 ];
@@ -58,6 +60,7 @@ const LEVEL_COLORS = {
   Expert: '#00ff41',
   Advanced: '#00d4ff',
   Intermediate: '#b967ff',
+  Beginner: '#ff6b6b',
 };
 
 /* ─── Orbital Ring Component ─── */
