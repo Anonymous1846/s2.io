@@ -114,10 +114,10 @@ function renderWhoami() {
   return (
     <div className="ml-2 space-y-1">
       <p><span className="text-neon-green">user:</span> <span className="text-white font-bold">Sharath Sunil</span></p>
-      <p><span className="text-neon-green">role:</span> <span className="text-gray-300">Cybersecurity Analyst | Software Engineer</span></p>
+      <p><span className="text-neon-green">role:</span> <span className="text-gray-300">Software Engineer</span></p>
       <p><span className="text-neon-green">org:</span> <span className="text-gray-300">Innspark</span></p>
-      <p><span className="text-neon-green">edu:</span> <span className="text-gray-300">M.Tech & B.Tech — Amrita Vishwa Vidyapeetham</span></p>
-      <p><span className="text-neon-green">focus:</span> <span className="text-gray-300">OSINT, Penetration Testing, Full-Stack Development</span></p>
+      <p><span className="text-neon-green">edu:</span> <span className="text-gray-300">M.C.A & B.C.A — Amrita Vishwa Vidyapeetham</span></p>
+      <p><span className="text-neon-green">focus:</span> <span className="text-gray-300">Software Development, Distributed Systems, Web and API Security</span></p>
     </div>
   );
 }
