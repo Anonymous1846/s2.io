@@ -10,7 +10,7 @@ Use this file as the authoritative summary. Canonical site: https://s2.io
 - [About](https://s2.io/about): Background and approach to secure software
 - [Work experience](https://s2.io/experience): Innspark (Backend Security Engineer, 2024 to present); Ernst & Young (Senior Analyst, 2023-2024; Cybersecurity Intern, 2023)
 - [Projects](https://s2.io/projects): Optimus, ShockWave, JVM Observatory and a threat intelligence platform
-- [Skills](https://s2.io/skills): Java, Spring Boot, Python, JavaScript, React, Elasticsearch, Burp Suite, API and web application security, Linux
+- [Skills](https://s2.io/skills): Application security (web, API, GraphQL, authorization testing, secure code review, OWASP ASVS, Burp Suite); security engineering (SIEM/SOAR, threat intelligence, VAPT, attack path analysis); Java, Spring Boot, Python
 - [Contact](https://s2.io/contact): Contact form and email for collaboration
 
 ## Projects

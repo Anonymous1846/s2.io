@@ -220,9 +220,9 @@ function renderExperience() {
 
 function renderSkills() {
   const skills = {
-    'Web Development': ['React', 'Spring Boot', 'Express', 'Node.js', 'MongoDB', 'MySQL'],
-    'Cyber Security': ['Burp Suite', 'Kali Linux'],
-    'Languages & Tools': ['Python', 'JavaScript', 'Bash', 'Git', 'VS Code', 'Linux'],
+    'Application Security': ['Web App Security', 'GraphQL Security', 'API Security', 'Authz / IDOR Testing', 'Secure Code Review', 'OWASP Top 10 / ASVS', 'Burp Suite', 'Postman'],
+    'Security Engineering': ['SIEM & SOAR', 'Threat Intel', 'Nmap', 'Nessus / VAPT', 'Kali Linux', 'Attack Paths', 'Elasticsearch', 'Kafka'],
+    'Software Engineering': ['Java', 'Spring Boot', 'Python', 'JavaScript', 'React', 'Linux', 'Docker', 'C++'],
   };
   return (
     <div className="ml-2 space-y-3">
