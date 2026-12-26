@@ -46,6 +46,7 @@ body {
   position: absolute;
   top: 0;
   left: 0;
+  right: 0; /* full heading width so text-align inherits and the layers line up with centered/left headings */
   opacity: 0.8;
 }
 
