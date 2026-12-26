@@ -17,9 +17,9 @@ const SAME_AS = [
 ];
 
 const SKILLS = {
-  'Languages & tools': ['Java', 'Python', 'JavaScript', 'C++', 'Bash', 'Linux', 'Docker', 'Postman', 'Git'],
-  'Cyber security': ['Web application security', 'API security', 'OWASP Top 10', 'Penetration testing', 'Vulnerability assessment', 'Code review', 'Burp Suite', 'Kali Linux', 'Nessus', 'OSINT'],
-  'Web & data': ['Spring Boot', 'Flask', 'React', 'Node.js', 'MySQL', 'Elasticsearch', 'Kafka', 'Machine learning (TensorFlow, Keras)'],
+  'Application security': ['Web application security', 'API security', 'GraphQL security', 'Authorization testing (IDOR/BOLA)', 'Secure code review', 'OWASP Top 10 and ASVS', 'Burp Suite', 'Postman'],
+  'Security engineering': ['SIEM and SOAR automation', 'Threat intelligence and CVE triage', 'Vulnerability assessment and VAPT', 'Nmap', 'Nessus', 'Kali Linux', 'Attack path analysis', 'Elasticsearch', 'Kafka'],
+  'Software engineering': ['Java', 'Spring Boot', 'Python', 'JavaScript', 'React', 'Linux', 'Docker', 'C++'],
 };
 const KNOWS_ABOUT = Object.values(SKILLS).flat();
 
@@ -52,7 +52,7 @@ export const ROUTES = [
   {
     path: '/skills',
     title: 'Sharath Sunil | Skills',
-    description: 'Technical skills of Sharath Sunil: Java, Spring Boot, Python, React, Elasticsearch, Burp Suite, API and web application security, Linux.',
+    description: 'Application security skills of Sharath Sunil: web, API and GraphQL security testing, authorization (IDOR/BOLA) testing, secure code review, OWASP ASVS, SIEM and SOAR, threat intelligence, Java and Spring Boot.',
     changefreq: 'monthly', priority: '0.7', nav: 'Skills',
   },
   {

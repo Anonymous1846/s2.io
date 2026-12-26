@@ -1,57 +1,61 @@
 import { useState, useEffect, useRef } from 'react';
-import { SiSpring, SiFlask, SiElasticsearch, SiBurpsuite, SiPostman, SiMysql, SiCplusplus, SiDocker } from 'react-icons/si';
-import { RiReactjsFill, RiShieldKeyholeLine } from 'react-icons/ri';
-import { FaNode, FaLinux, FaPython, FaJava, FaCode, FaLock } from 'react-icons/fa';
-import { IoLogoJavascript } from 'react-icons/io';
-import { VscVscode } from 'react-icons/vsc';
+import { SiGraphql, SiOwasp, SiBurpsuite, SiPostman, SiKalilinux, SiElasticsearch, SiApachekafka, SiSpring, SiReact, SiDocker, SiCplusplus } from 'react-icons/si';
+import { RiShieldKeyholeLine, RiShieldCheckLine, RiBugLine, RiLockPasswordLine } from 'react-icons/ri';
+import { FaLock, FaCode, FaJava, FaPython, FaJs, FaLinux, FaNetworkWired, FaProjectDiagram, FaShieldAlt } from 'react-icons/fa';
 import { m, useReducedMotion, useInView } from 'framer-motion';
 import useTitle from '../hooks/useTitle';
 
 /* ─── Skill Data with Proficiency ─── */
 const SKILL_CATEGORIES = [
   {
-    id: 'tools',
-    label: 'Languages & Tools',
+    id: 'appsec',
+    label: 'Application Security',
     prefix: '// 01',
-    accentHex: '#00d4ff',
-    accentName: 'neon-cyan',
-    skills: [
-      { Icon: FaJava, label: 'Java', level: 'Advanced' },
-      { Icon: SiCplusplus, label: 'C++', level: 'Beginner' },
-      { Icon: FaPython, label: 'Python', level: 'Advanced' },
-      { Icon: IoLogoJavascript, label: 'JavaScript', level: 'Advanced' },
-      { Icon: FaLinux, label: 'Linux', level: 'Intermediate' },
-      { Icon: VscVscode, label: 'VS Code', level: 'Intermediate' },
-      { Icon: SiPostman, label: 'Postman', level: 'Intermediate' },
-      { Icon: SiBurpsuite, label: 'Burp Suite', level: 'Intermediate' },
-      { Icon: SiDocker, label: 'Docker', level: 'Beginner' },
-    ],
-  },
-  {
-    id: 'cyber',
-    label: 'Cyber Security',
-    prefix: '// 02',
     accentHex: '#b967ff',
     accentName: 'neon-purple',
     skills: [
-      { Icon: FaLock, label: 'Web App Security', level: 'Intermediate' },
-      { Icon: RiShieldKeyholeLine, label: 'API Security', level: 'Intermediate' },
-      { Icon: FaCode, label: 'Code Review', level: 'Intermediate' },
+      { Icon: FaLock, label: 'Web App Security', level: 'Advanced' },
+      { Icon: SiGraphql, label: 'GraphQL Security', level: 'Advanced' },
+      { Icon: RiShieldKeyholeLine, label: 'API Security', level: 'Advanced' },
+      { Icon: FaCode, label: 'Code Review', level: 'Advanced' },
+      { Icon: RiLockPasswordLine, label: 'Authz / IDOR', level: 'Advanced' },
+      { Icon: SiOwasp, label: 'OWASP / ASVS', level: 'Advanced' },
+      { Icon: SiBurpsuite, label: 'Burp Suite', level: 'Advanced' },
+      { Icon: SiPostman, label: 'Postman', level: 'Intermediate' },
     ],
   },
   {
-    id: 'webdev',
-    label: 'Web Development',
+    id: 'seceng',
+    label: 'Security Engineering',
+    prefix: '// 02',
+    accentHex: '#00d4ff',
+    accentName: 'neon-cyan',
+    skills: [
+      { Icon: RiShieldCheckLine, label: 'SIEM & SOAR', level: 'Advanced' },
+      { Icon: FaShieldAlt, label: 'Threat Intel', level: 'Advanced' },
+      { Icon: FaNetworkWired, label: 'Nmap', level: 'Advanced' },
+      { Icon: RiBugLine, label: 'Nessus / VAPT', level: 'Advanced' },
+      { Icon: SiKalilinux, label: 'Kali Linux', level: 'Advanced' },
+      { Icon: FaProjectDiagram, label: 'Attack Paths', level: 'Intermediate' },
+      { Icon: SiElasticsearch, label: 'Elasticsearch', level: 'Intermediate' },
+      { Icon: SiApachekafka, label: 'Kafka', level: 'Intermediate' },
+    ],
+  },
+  {
+    id: 'swe',
+    label: 'Software Engineering',
     prefix: '// 03',
     accentHex: '#00ff41',
     accentName: 'neon-green',
     skills: [
-      { Icon: SiSpring, label: 'Spring', level: 'Intermediate' },
-      { Icon: SiFlask, label: 'Flask', level: 'Intermediate' },
-      { Icon: SiMysql, label: 'MySQL', level: 'Intermediate' },
-      { Icon: SiElasticsearch, label: 'Elasticsearch', level: 'Intermediate' },
-      { Icon: RiReactjsFill, label: 'React', level: 'Intermediate' },
-      { Icon: FaNode, label: 'NodeJS', level: 'Intermediate' },
+      { Icon: FaJava, label: 'Java', level: 'Advanced' },
+      { Icon: FaPython, label: 'Python', level: 'Advanced' },
+      { Icon: SiSpring, label: 'Spring Boot', level: 'Advanced' },
+      { Icon: FaJs, label: 'JavaScript', level: 'Advanced' },
+      { Icon: FaLinux, label: 'Linux', level: 'Advanced' },
+      { Icon: SiReact, label: 'React', level: 'Intermediate' },
+      { Icon: SiDocker, label: 'Docker', level: 'Intermediate' },
+      { Icon: SiCplusplus, label: 'C++', level: 'Beginner' },
     ],
   },
 ];
