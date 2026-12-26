@@ -1,15 +1,13 @@
-import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
+import useTitle from "../hooks/useTitle";
 
 const NotFound = () => {
+  useTitle("404 | Not Found");
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
-      <Helmet>
-        <title>404 | Not Found</title>
-      </Helmet>
 
-      <motion.div
+      <m.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8 }}
@@ -36,7 +34,7 @@ const NotFound = () => {
             <span>&gt;</span> cd /home
           </Link>
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 };

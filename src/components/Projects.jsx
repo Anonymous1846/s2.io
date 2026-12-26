@@ -1,13 +1,9 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useCallback, memo } from 'react';
 import { PROJECTS } from '../constants';
-import { motion, useInView, useReducedMotion, AnimatePresence } from 'framer-motion';
-import { Helmet } from 'react-helmet';
+import { m, LazyMotion, domMax, useInView, useReducedMotion } from 'framer-motion';
+import useTitle from '../hooks/useTitle';
 
-/* ─── Tab config ─── */
-const TABS = [
-  { id: 'paper', label: 'Research Papers', icon: '◈', command: 'cat ~/research/*.pdf' },
-  { id: 'project', label: 'Projects', icon: '⬡', command: 'ls ~/projects/' },
-];
+const ACCENT = '#00ff41';
 
 /* ─── Typewriter Hook ─── */
 function useTypewriter(text, isActive, speed = 18) {
@@ -37,77 +33,18 @@ function useTypewriter(text, isActive, speed = 18) {
   return [displayed, done];
 }
 
-/* ─── Matrix Rain Canvas ─── */
-const MatrixRain = ({ active, onComplete, color = '#00ff41' }) => {
-  const canvasRef = useRef(null);
-  const rafRef = useRef(null);
-
-  useEffect(() => {
-    if (!active) return;
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-
-    const w = canvas.width = canvas.parentElement.offsetWidth;
-    const h = canvas.height = canvas.parentElement.offsetHeight;
-
-    const fontSize = 13;
-    const columns = Math.floor(w / fontSize);
-    const drops = new Array(columns).fill(0);
-    const chars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF';
-
-    let frame = 0;
-    const maxFrames = 45; // ~0.75s
-
-    function draw() {
-      ctx.fillStyle = 'rgba(5, 5, 8, 0.12)';
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.fillStyle = color;
-      ctx.font = `${fontSize}px "Fira Code", monospace`;
-
-      for (let i = 0; i < drops.length; i++) {
-        const char = chars[Math.floor(Math.random() * chars.length)];
-        ctx.globalAlpha = 0.4 + Math.random() * 0.6;
-        ctx.fillText(char, i * fontSize, drops[i] * fontSize);
-
-        if (drops[i] * fontSize > h && Math.random() > 0.97) {
-          drops[i] = 0;
-        }
-        drops[i] += 0.6 + Math.random() * 0.8;
-      }
-
-      frame++;
-      if (frame < maxFrames) {
-        rafRef.current = requestAnimationFrame(draw);
-      } else {
-        // Fade out
-        ctx.fillStyle = 'rgba(5, 5, 8, 0.95)';
-        ctx.fillRect(0, 0, w, h);
-        if (onComplete) onComplete();
-      }
-    }
-
-    // Initial black fill
-    ctx.fillStyle = '#050508';
-    ctx.fillRect(0, 0, w, h);
-    rafRef.current = requestAnimationFrame(draw);
-
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
-  }, [active, color, onComplete]);
-
-  if (!active) return null;
-
+/* ─── Typed description (isolated so typing ticks don't re-render the card) ─── */
+const TypedText = memo(function TypedText({ text, active, reduce }) {
+  const [typedText, typeDone] = useTypewriter(text, active && !reduce, 12);
   return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 z-30 pointer-events-none rounded-lg"
-      style={{ opacity: 0.85 }}
-    />
+    <p className="text-sm text-gray-400 leading-relaxed font-mono">
+      {reduce ? text : typedText}
+      {!typeDone && !reduce && (
+        <span className="inline-block w-[7px] h-[14px] ml-0.5 bg-neon-green animate-blink align-middle" />
+      )}
+    </p>
   );
-};
+});
 
 /* ─── Holographic Shimmer Overlay ─── */
 const HoloShimmer = ({ mouseX, mouseY, isHovered }) => {
@@ -152,21 +89,13 @@ const HoloShimmer = ({ mouseX, mouseY, isHovered }) => {
 
 /* ─── Holographic Project Card ─── */
 const HoloCard = ({ project, index, isInView, shouldReduceMotion }) => {
-  const isPaper = project.type === 'paper';
-  const accentHex = isPaper ? '#00d4ff' : '#00ff41';
+  const accentHex = ACCENT;
   const delay = index * 0.18;
 
   const cardRef = useRef(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
-
-  // Typing reveal for description
-  const [typedText, typeDone] = useTypewriter(
-    project.description,
-    isInView && !shouldReduceMotion,
-    12
-  );
 
   const handleMouseMove = useCallback((e) => {
     if (!cardRef.current || shouldReduceMotion) return;
@@ -189,7 +118,7 @@ const HoloCard = ({ project, index, isInView, shouldReduceMotion }) => {
   };
 
   return (
-    <motion.div
+    <m.div
       initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 50, scale: 0.95 }}
       animate={
         isInView
@@ -238,36 +167,29 @@ const HoloCard = ({ project, index, isInView, shouldReduceMotion }) => {
         {/* Content */}
         <div className="relative z-10 p-7">
           {/* Header row */}
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
-              {/* Index */}
-              <span
-                className="font-mono text-xs px-2 py-0.5 rounded"
-                style={{
-                  color: accentHex,
-                  background: `${accentHex}12`,
-                  border: `1px solid ${accentHex}30`,
-                }}
-              >
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              {/* Type badge */}
-              <span
-                className="font-mono text-[10px] px-2.5 py-0.5 rounded uppercase tracking-widest"
-                style={{
-                  color: isPaper ? '#b967ff' : '#00ff41',
-                  background: isPaper ? '#b967ff12' : '#00ff4112',
-                  border: `1px solid ${isPaper ? '#b967ff30' : '#00ff4130'}`,
-                }}
-              >
-                {isPaper ? '◈ PAPER' : '⬡ PROJECT'}
-              </span>
-            </div>
-            {project.venue && (
-              <span className="font-mono text-[10px] tracking-wider" style={{ color: '#b967ff88' }}>
-                {project.venue}
-              </span>
-            )}
+          <div className="flex items-center gap-3 mb-4">
+            {/* Index */}
+            <span
+              className="font-mono text-xs px-2 py-0.5 rounded"
+              style={{
+                color: accentHex,
+                background: `${accentHex}12`,
+                border: `1px solid ${accentHex}30`,
+              }}
+            >
+              {String(index + 1).padStart(2, '0')}
+            </span>
+            {/* Type badge */}
+            <span
+              className="font-mono text-[10px] px-2.5 py-0.5 rounded uppercase tracking-widest"
+              style={{
+                color: '#00ff41',
+                background: '#00ff4112',
+                border: '1px solid #00ff4130',
+              }}
+            >
+              ⬡ PROJECT
+            </span>
           </div>
 
           {/* Title */}
@@ -295,7 +217,7 @@ const HoloCard = ({ project, index, isInView, shouldReduceMotion }) => {
             />
             {/* Travelling dot */}
             {!shouldReduceMotion && isInView && (
-              <motion.div
+              <m.div
                 className="absolute top-[-2px] w-[5px] h-[5px] rounded-full"
                 style={{
                   background: accentHex,
@@ -309,18 +231,13 @@ const HoloCard = ({ project, index, isInView, shouldReduceMotion }) => {
 
           {/* Typed description */}
           <div className="min-h-[60px] mb-5">
-            <p className="text-sm text-gray-400 leading-relaxed font-mono">
-              {shouldReduceMotion ? project.description : typedText}
-              {!typeDone && !shouldReduceMotion && (
-                <span className="inline-block w-[7px] h-[14px] ml-0.5 bg-neon-green animate-blink align-middle" />
-              )}
-            </p>
+            <TypedText text={project.description} active={isInView} reduce={shouldReduceMotion} />
           </div>
 
           {/* Tech stack */}
           <div className="flex flex-wrap gap-2 mb-4">
             {project.tech.map((tech, i) => (
-              <motion.span
+              <m.span
                 key={i}
                 initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
                 animate={
@@ -347,13 +264,13 @@ const HoloCard = ({ project, index, isInView, shouldReduceMotion }) => {
                 }}
               >
                 {tech}
-              </motion.span>
+              </m.span>
             ))}
           </div>
 
           {/* Link */}
           {project.url && (
-            <motion.a
+            <m.a
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
@@ -366,173 +283,82 @@ const HoloCard = ({ project, index, isInView, shouldReduceMotion }) => {
               onMouseLeave={(e) => { e.currentTarget.style.color = accentHex; }}
             >
               <span style={{ opacity: 0.5 }}>{'>'}</span>
-              {isPaper ? 'Read paper' : 'View project'}
-              <motion.span
+              View project
+              <m.span
                 className="inline-block"
                 animate={{ x: [0, 4, 0] }}
                 transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
               >
                 →
-              </motion.span>
-            </motion.a>
+              </m.span>
+            </m.a>
           )}
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 
 /* ─── Main Projects Component ─── */
 const Projects = () => {
-  const [activeTab, setActiveTab] = useState('paper');
-  const [matrixActive, setMatrixActive] = useState(false);
-  const [pendingTab, setPendingTab] = useState(null);
   const shouldReduceMotion = useReducedMotion();
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-50px' });
-  const contentRef = useRef(null);
-
-  const filteredProjects = PROJECTS.filter((p) => p.type === activeTab);
-
-  const handleTabSwitch = (tabId) => {
-    if (tabId === activeTab) return;
-    if (shouldReduceMotion) {
-      setActiveTab(tabId);
-      return;
-    }
-    setPendingTab(tabId);
-    setMatrixActive(true);
-  };
-
-  const handleMatrixComplete = useCallback(() => {
-    setMatrixActive(false);
-    if (pendingTab) {
-      setActiveTab(pendingTab);
-      setPendingTab(null);
-    }
-  }, [pendingTab]);
+  useTitle('Sharath Sunil | Projects');
 
   return (
-    <div className="max-w-4xl mx-auto" ref={sectionRef}>
-      <Helmet>
-        <title>Sharath Sunil | Projects</title>
-      </Helmet>
-
-      {/* Section header */}
-      <motion.div
-        className="mb-10 text-center"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        <span className="font-mono text-sm text-neon-green animate-flicker">
-          {'// projects'}
-        </span>
-        <h1
-          className="text-3xl md:text-4xl font-mono font-bold mt-2 neon-text-cyan glitch"
-          data-text="Research & Projects"
+    <LazyMotion features={domMax}>
+      <div className="max-w-4xl mx-auto" ref={sectionRef}>
+        {/* Section header */}
+        <m.div
+          className="mb-10 text-center"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
         >
-          Research & Projects
-        </h1>
-        <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-neon-cyan to-transparent mx-auto mt-4" />
-        <p className="font-mono text-xs text-gray-600 mt-3">
-          $ find ~/work -type f -name "*.spec" | sort
-        </p>
-      </motion.div>
-
-      {/* Tab bar */}
-      <div className="flex justify-center gap-3 mb-10">
-        {TABS.map((tab) => {
-          const isActive = activeTab === tab.id;
-          const color = tab.id === 'paper' ? '#00d4ff' : '#00ff41';
-
-          return (
-            <button
-              key={tab.id}
-              onClick={() => handleTabSwitch(tab.id)}
-              className="relative font-mono text-sm px-5 py-2.5 rounded-lg transition-all duration-300 cursor-pointer"
-              style={{
-                color: isActive ? color : '#6b7280',
-                background: isActive ? `${color}12` : 'rgba(10, 10, 15, 0.6)',
-                border: `1px solid ${isActive ? `${color}50` : 'rgba(255,255,255,0.06)'}`,
-                boxShadow: isActive ? `0 0 15px ${color}15, inset 0 0 15px ${color}05` : 'none',
-              }}
-            >
-              <span className="mr-2">{tab.icon}</span>
-              {tab.label}
-              {isActive && (
-                <motion.div
-                  layoutId="tab-indicator"
-                  className="absolute bottom-0 left-2 right-2 h-[1px]"
-                  style={{
-                    background: `linear-gradient(90deg, transparent, ${color}, transparent)`,
-                    boxShadow: `0 0 6px ${color}`,
-                  }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                />
-              )}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Terminal command for active tab */}
-      <motion.div
-        key={activeTab}
-        className="text-center mb-6"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.3 }}
-      >
-        <span className="font-mono text-[11px] text-gray-600">
-          {'>'} {TABS.find((t) => t.id === activeTab)?.command}
-        </span>
-      </motion.div>
-
-      {/* Project cards with Matrix Rain overlay */}
-      <div ref={contentRef} className="relative">
-        {/* Matrix rain overlay */}
-        <MatrixRain
-          active={matrixActive}
-          onComplete={handleMatrixComplete}
-          color={pendingTab === 'project' ? '#00ff41' : '#00d4ff'}
-        />
-
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.4 }}
+          <span className="font-mono text-sm text-neon-green animate-flicker">
+            {'// projects'}
+          </span>
+          <h1
+            className="text-3xl md:text-4xl font-mono font-bold mt-2 neon-text-cyan glitch"
+            data-text="Projects"
           >
-            {filteredProjects.map((project, index) => (
-              <HoloCard
-                key={`${activeTab}-${index}`}
-                project={project}
-                index={index}
-                isInView={isInView}
-                shouldReduceMotion={shouldReduceMotion}
-              />
-            ))}
-          </motion.div>
-        </AnimatePresence>
-      </div>
+            Projects
+          </h1>
+          <div className="w-24 h-[1px] bg-gradient-to-r from-transparent via-neon-cyan to-transparent mx-auto mt-4" />
+          <p className="font-mono text-xs text-gray-600 mt-3">
+            $ ls -la ~/projects/ | sort
+          </p>
+        </m.div>
 
-      {/* Bottom status */}
-      <motion.div
-        className="flex justify-center mt-6 mb-8"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-      >
-        <div className="font-mono text-xs text-gray-600 cyber-card rounded-full px-4 py-2 flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-neon-green animate-pulse-neon" />
-          {filteredProjects.length} {activeTab === 'paper' ? 'publications' : 'projects'} loaded
+        {/* Project cards */}
+        <div>
+          {PROJECTS.map((project, index) => (
+            <HoloCard
+              key={project.title}
+              project={project}
+              index={index}
+              isInView={isInView}
+              shouldReduceMotion={shouldReduceMotion}
+            />
+          ))}
         </div>
-      </motion.div>
-    </div>
+
+        {/* Bottom status */}
+        <m.div
+          className="flex justify-center mt-6 mb-8"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+        >
+          <div className="font-mono text-xs text-gray-600 cyber-card rounded-full px-4 py-2 flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-neon-green animate-pulse-neon" />
+            {PROJECTS.length} projects loaded
+          </div>
+        </m.div>
+      </div>
+    </LazyMotion>
   );
 };
 

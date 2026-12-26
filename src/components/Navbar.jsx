@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useState, useEffect, useRef } from "react";
 
@@ -30,7 +30,7 @@ const Navbar = () => {
 
   return (
     <nav aria-label="Main navigation">
-      <motion.div
+      <m.div
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1.0, ease: 'easeInOut' }}
@@ -39,13 +39,13 @@ const Navbar = () => {
         {/* Logo */}
         <div className="flex flex-shrink-0 items-center">
           <Link to="/" aria-label="Home - S2/IO">
-            <h1 className="text-2xl font-bold font-mono group">
+            <span className="block text-2xl font-bold font-mono group">
               <span className="text-neon-green">&gt;</span>
               <span className="text-gray-300 group-hover:text-neon-cyan transition-colors duration-300"> S2</span>
               <span className="text-neon-purple">/</span>
               <span className="text-gray-300 group-hover:text-neon-cyan transition-colors duration-300">IO</span>
               <span className="animate-blink text-neon-green ml-0.5">_</span>
-            </h1>
+            </span>
           </Link>
         </div>
 
@@ -56,7 +56,7 @@ const Navbar = () => {
               <a
                 target="_blank"
                 rel="noopener noreferrer"
-                href="Sharath Sunil_Resume.pdf"
+                href="/Sharath_Sunil.pdf"
                 className="relative inline-flex items-center px-5 py-2 font-mono text-sm text-neon-green border border-neon-green/50 rounded hover:bg-neon-green/10 hover:shadow-neon-green transition-all duration-300"
               >
                 <span className="mr-2">[</span>Resume<span className="ml-2">]</span>
@@ -88,7 +88,7 @@ const Navbar = () => {
             </svg>
           </button>
           {showDropdown && (
-            <motion.ul
+            <m.ul
               id="mobile-nav"
               role="list"
               initial={{ y: -20, opacity: 0 }}
@@ -97,7 +97,7 @@ const Navbar = () => {
               className="absolute top-16 right-4 w-56 cyber-card rounded-lg py-2 z-50 border border-neon-green/30"
             >
               <li className="px-4 py-3 hover:bg-neon-green/5 border-b border-neon-green/10">
-                <a target="_blank" rel="noopener noreferrer" href="Sharath Sunil_Resume.pdf" className="font-mono text-sm text-neon-green hover:text-neon-cyan">
+                <a target="_blank" rel="noopener noreferrer" href="/Sharath_Sunil.pdf" className="font-mono text-sm text-neon-green hover:text-neon-cyan">
                   [ Resume ]
                 </a>
               </li>
@@ -118,10 +118,10 @@ const Navbar = () => {
                   </Link>
                 </li>
               ))}
-            </motion.ul>
+            </m.ul>
           )}
         </div>
-      </motion.div>
+      </m.div>
     </nav>
   );
 };

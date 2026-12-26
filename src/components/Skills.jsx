@@ -1,11 +1,11 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { SiSpring, SiFlask, SiElasticsearch, SiBurpsuite, SiPostman, SiMysql, SiCplusplus, SiDocker } from 'react-icons/si';
 import { RiReactjsFill, RiShieldKeyholeLine } from 'react-icons/ri';
 import { FaNode, FaLinux, FaPython, FaJava, FaCode, FaLock } from 'react-icons/fa';
 import { IoLogoJavascript } from 'react-icons/io';
 import { VscVscode } from 'react-icons/vsc';
-import { motion, useReducedMotion, useInView } from 'framer-motion';
-import { Helmet } from 'react-helmet';
+import { m, useReducedMotion, useInView } from 'framer-motion';
+import useTitle from '../hooks/useTitle';
 
 /* ─── Skill Data with Proficiency ─── */
 const SKILL_CATEGORIES = [
@@ -65,36 +65,26 @@ const LEVEL_COLORS = {
 
 /* ─── Orbital Ring Component ─── */
 const OrbitalRing = ({ category, isVisible, shouldReduceMotion }) => {
-  const { skills, accentHex, accentName, label, prefix } = category;
+  const { skills, accentHex, label, prefix } = category;
   const [rotation, setRotation] = useState(0);
   const [selectedIdx, setSelectedIdx] = useState(null);
   const [isPaused, setIsPaused] = useState(false);
-  const rafRef = useRef(null);
-  const lastTimeRef = useRef(null);
+  const ringRef = useRef(null);
+  const inView = useInView(ringRef, { margin: '100px' });
 
-  // Auto-rotation
-  const animate = useCallback(
-    (time) => {
-      if (lastTimeRef.current != null) {
-        const delta = time - lastTimeRef.current;
-        if (!isPaused && !shouldReduceMotion) {
-          setRotation((r) => (r + delta * 0.012) % 360);
-        }
-      }
-      lastTimeRef.current = time;
-      rafRef.current = requestAnimationFrame(animate);
-    },
-    [isPaused, shouldReduceMotion]
-  );
-
+  // Auto-rotation: runs only while this ring is on screen, not hovered, and motion is allowed
   useEffect(() => {
-    if (isVisible) {
-      rafRef.current = requestAnimationFrame(animate);
-    }
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    if (!isVisible || !inView || isPaused || shouldReduceMotion) return;
+    let raf;
+    let last = null;
+    const step = (time) => {
+      if (last !== null) setRotation((r) => (r + (time - last) * 0.012) % 360);
+      last = time;
+      raf = requestAnimationFrame(step);
     };
-  }, [animate, isVisible]);
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [isVisible, inView, isPaused, shouldReduceMotion]);
 
   const count = skills.length;
   // Responsive radius
@@ -103,7 +93,8 @@ const OrbitalRing = ({ category, isVisible, shouldReduceMotion }) => {
   const selected = selectedIdx !== null ? skills[selectedIdx] : null;
 
   return (
-    <motion.div
+    <m.div
+      ref={ringRef}
       initial={{ opacity: 0, y: 40 }}
       animate={isVisible ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -173,7 +164,7 @@ const OrbitalRing = ({ category, isVisible, shouldReduceMotion }) => {
           />
 
           {selected ? (
-            <motion.div
+            <m.div
               key={selected.label}
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -195,7 +186,7 @@ const OrbitalRing = ({ category, isVisible, shouldReduceMotion }) => {
               >
                 {selected.level}
               </span>
-            </motion.div>
+            </m.div>
           ) : (
             <div className="relative z-10 flex flex-col items-center">
               <div
@@ -229,7 +220,7 @@ const OrbitalRing = ({ category, isVisible, shouldReduceMotion }) => {
           const zIdx = Math.round(zFactor * 10);
 
           return (
-            <motion.div
+            <m.div
               key={skill.label}
               className="absolute cursor-pointer"
               style={{
@@ -271,7 +262,7 @@ const OrbitalRing = ({ category, isVisible, shouldReduceMotion }) => {
               >
                 {skill.label}
               </span>
-            </motion.div>
+            </m.div>
           );
         })}
 
@@ -303,24 +294,21 @@ const OrbitalRing = ({ category, isVisible, shouldReduceMotion }) => {
           })}
         </svg>
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 
 /* ─── Main Skills Component ─── */
 const Skills = () => {
+  useTitle('Sharath Sunil | Skills');
   const shouldReduceMotion = useReducedMotion();
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-50px' });
 
   return (
     <div ref={sectionRef}>
-      <Helmet>
-        <title>Sharath Sunil | Skills</title>
-      </Helmet>
-
       {/* Page header */}
-      <motion.div
+      <m.div
         className="mb-10 text-center"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -339,10 +327,10 @@ const Skills = () => {
         <p className="font-mono text-xs text-gray-600 mt-3">
           $ ls -la ~/skills/ | hover to explore orbital nodes
         </p>
-      </motion.div>
+      </m.div>
 
       {/* Orbital rings for each category */}
-      {SKILL_CATEGORIES.map((cat, i) => (
+      {SKILL_CATEGORIES.map((cat) => (
         <OrbitalRing
           key={cat.id}
           category={cat}
@@ -352,7 +340,7 @@ const Skills = () => {
       ))}
 
       {/* Bottom status */}
-      <motion.div
+      <m.div
         className="flex justify-center mt-4 mb-8"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -363,7 +351,7 @@ const Skills = () => {
           <span className="w-2 h-2 rounded-full bg-neon-green animate-pulse-neon" />
           Always learning
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 };

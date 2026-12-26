@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet';
+import { m } from 'framer-motion';
 import emailjs from '@emailjs/browser';
+import useTitle from '../hooks/useTitle';
 
 const Contact = () => {
+  useTitle('Sharath Sunil | Contact');
   const form = useRef();
   const [sending, setSending] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -34,6 +35,13 @@ const Contact = () => {
     setFailure(false);
     if (!validate()) return;
 
+    // Honeypot: hidden field only bots fill. Pretend success, send nothing.
+    if (new FormData(form.current).get('website')) {
+      setSuccess(true);
+      form.current.reset();
+      return;
+    }
+
     setSending(true);
     emailjs
       .sendForm(
@@ -52,22 +60,18 @@ const Contact = () => {
 
   return (
     <div className="grid sm:grid-cols-2 items-start gap-16 p-4 mx-auto max-w-4xl">
-      <Helmet>
-        <title>Sharath Sunil | Contact</title>
-      </Helmet>
-
       {/* Left panel */}
-      <motion.div
+      <m.div
         initial={{ x: -60, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 0.8 }}
       >
-        <span className="font-mono text-sm text-neon-green">// contact</span>
-        <h1 className="text-3xl font-mono font-bold mt-2 neon-text-cyan">Let's Talk</h1>
+        <span className="font-mono text-sm text-neon-green">{'// contact'}</span>
+        <h1 className="text-3xl font-mono font-bold mt-2 neon-text-cyan">Let&apos;s Talk</h1>
         <div className="w-16 h-[1px] bg-gradient-to-r from-neon-cyan to-transparent mt-3 mb-6"></div>
 
         <p className="text-gray-400 text-sm font-mono mb-8">
-          <span className="text-neon-green">$</span> echo "Want to catch up for coffee?"
+          <span className="text-neon-green">$</span> echo &quot;Want to catch up for coffee?&quot;
         </p>
 
         <div className="cyber-card rounded-lg p-4">
@@ -91,10 +95,10 @@ const Contact = () => {
             </a>
           </div>
         </div>
-      </motion.div>
+      </m.div>
 
       {/* Right panel - Form */}
-      <motion.form
+      <m.form
         ref={form}
         onSubmit={sendEmail}
         className="space-y-4"
@@ -135,6 +139,8 @@ const Contact = () => {
             </div>
           </div>
 
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
           <button
             type="submit"
             disabled={sending}
@@ -154,7 +160,7 @@ const Contact = () => {
             </p>
           )}
         </div>
-      </motion.form>
+      </m.form>
     </div>
   );
 };

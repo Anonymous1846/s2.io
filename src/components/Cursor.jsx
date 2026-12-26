@@ -1,26 +1,21 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
+// Position is written straight to the DOM: no React re-render per mouse move.
 const Cursor = () => {
-  const [cursorX, setCursorX] = useState(0);
-  const [cursorY, setCursorY] = useState(0);
-  const rafRef = useRef(null);
+  const ref = useRef(null);
 
   useEffect(() => {
-    const handleMouseMove = (e) => {
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = requestAnimationFrame(() => {
-        setCursorX(e.clientX);
-        setCursorY(e.clientY);
-      });
-    };
+    const el = ref.current;
+    let raf = 0;
 
-    const handleTouchMove = (e) => {
-      cancelAnimationFrame(rafRef.current);
-      rafRef.current = requestAnimationFrame(() => {
-        setCursorX(e.touches[0].clientX);
-        setCursorY(e.touches[0].clientY);
+    const move = (x, y) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        el.style.transform = `translate(${x - 16}px, ${y - 16}px)`;
       });
     };
+    const handleMouseMove = (e) => move(e.clientX, e.clientY);
+    const handleTouchMove = (e) => move(e.touches[0].clientX, e.touches[0].clientY);
 
     document.addEventListener('mousemove', handleMouseMove);
     document.addEventListener('touchmove', handleTouchMove);
@@ -28,15 +23,16 @@ const Cursor = () => {
     return () => {
       document.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('touchmove', handleTouchMove);
-      cancelAnimationFrame(rafRef.current);
+      cancelAnimationFrame(raf);
     };
   }, []);
 
   return (
     <div
+      ref={ref}
       className="fixed top-0 left-0 w-8 h-8 rounded-full pointer-events-none mix-blend-screen"
       style={{
-        transform: `translate(${cursorX - 16}px, ${cursorY - 16}px)`,
+        transform: 'translate(-16px, -16px)',
         willChange: 'transform',
         background: 'radial-gradient(circle, rgba(0, 255, 65, 0.3) 0%, rgba(0, 212, 255, 0.1) 50%, transparent 70%)',
         boxShadow: '0 0 15px rgba(0, 255, 65, 0.2)',
@@ -46,4 +42,4 @@ const Cursor = () => {
   );
 };
 
-export default React.memo(Cursor);
+export default Cursor;
