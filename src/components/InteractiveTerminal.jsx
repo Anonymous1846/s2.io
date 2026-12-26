@@ -1,9 +1,9 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
-import { motion } from 'framer-motion';
-import { Helmet } from 'react-helmet';
+import { useState, useEffect, useRef, useCallback, memo } from 'react';
+import { m } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { INTRO, PROJECTS, EXPERIENCE } from '../constants';
 import profilePic from '../assets/sharath-profile.jpeg';
+import useTitle from '../hooks/useTitle';
 
 /* ─── Boot Sequence Lines ─── */
 const BOOT_LINES = [
@@ -20,7 +20,7 @@ const BOOT_LINES = [
 /* ─── Available Commands ─── */
 const COMMANDS = [
   'help', 'whoami', 'neofetch', 'cat about.txt', 'cat learning.txt',
-  'ls projects/', 'ls papers/', 'experience', 'skills', 'socials',
+  'ls projects/', 'experience', 'skills', 'socials',
   'clear', 'cd projects', 'cd skills', 'cd contact', 'cd experience',
 ];
 
@@ -92,7 +92,6 @@ function renderHelp() {
           ['cat about.txt', 'Read about me'],
           ['cat learning.txt', 'Continuous learning'],
           ['ls projects/', 'List projects'],
-          ['ls papers/', 'List research papers'],
           ['experience', 'Work experience'],
           ['skills', 'Technical skills'],
           ['socials', 'Social links'],
@@ -167,16 +166,14 @@ function renderNeofetch() {
   );
 }
 
-function renderProjects(type) {
-  const filtered = PROJECTS.filter((p) => (type === 'papers' ? p.type === 'paper' : p.type === 'project'));
-  const label = type === 'papers' ? 'papers' : 'projects';
+function renderProjects() {
   return (
     <div className="ml-2">
-      <p className="text-gray-500 mb-2">total {filtered.length} {label}</p>
-      {filtered.map((p, i) => (
+      <p className="text-gray-500 mb-2">total {PROJECTS.length} projects</p>
+      {PROJECTS.map((p, i) => (
         <div key={i} className="mb-3 pl-2 border-l border-neon-green/20">
           <div className="flex items-center gap-2">
-            <span className="text-neon-green text-xs">{type === 'papers' ? '◈' : '⬡'}</span>
+            <span className="text-neon-green text-xs">⬡</span>
             <a
               href={p.url}
               target="_blank"
@@ -185,7 +182,6 @@ function renderProjects(type) {
             >
               {p.title}
             </a>
-            {p.venue && <span className="text-[10px] text-neon-purple/60">[{p.venue}]</span>}
           </div>
           <p className="text-gray-500 text-xs mt-0.5 ml-5 line-clamp-2">{p.description.trim()}</p>
           <div className="flex gap-1.5 mt-1 ml-5 flex-wrap">
@@ -232,7 +228,7 @@ function renderSkills() {
     <div className="ml-2 space-y-3">
       {Object.entries(skills).map(([cat, items]) => (
         <div key={cat}>
-          <p className="text-neon-purple text-xs mb-1">// {cat}</p>
+          <p className="text-neon-purple text-xs mb-1">{'// '}{cat}</p>
           <div className="flex flex-wrap gap-2 ml-2">
             {items.map((s) => (
               <span key={s} className="text-xs px-2 py-0.5 rounded border border-neon-cyan/20 text-neon-cyan/80 bg-neon-cyan/5">
@@ -252,7 +248,6 @@ function renderSocials() {
       {[
         ['GitHub', 'https://github.com/sharathsunil'],
         ['LinkedIn', 'https://linkedin.com/in/sharathsunil'],
-        ['IEEE', 'https://ieeexplore.ieee.org/document/10353278'],
       ].map(([name, url]) => (
         <p key={name}>
           <span className="text-neon-green">▸ </span>
@@ -292,9 +287,8 @@ function processCommand(cmd, navigate) {
   if (trimmed === 'neofetch') return renderNeofetch();
   if (trimmed === 'cat about.txt') return renderCatAbout();
   if (trimmed === 'cat learning.txt') return renderCatLearning();
-  if (trimmed === 'ls projects/' || trimmed === 'ls projects') return renderProjects('projects');
-  if (trimmed === 'ls papers/' || trimmed === 'ls papers') return renderProjects('papers');
-  if (trimmed === 'experience') return renderExperience();
+  if (trimmed === 'ls projects/' || trimmed === 'ls projects') return renderProjects();
+    if (trimmed === 'experience') return renderExperience();
   if (trimmed === 'skills') return renderSkills();
   if (trimmed === 'socials') return renderSocials();
   if (trimmed === 'clear') return '__CLEAR__';
@@ -315,22 +309,11 @@ function processCommand(cmd, navigate) {
 }
 
 /* ─── Boot Line Component ─── */
-const BootLine = ({ text, color, delay, onDone }) => {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => {
-      setVisible(true);
-      if (onDone) onDone();
-    }, delay);
-    return () => clearTimeout(t);
-  }, [delay, onDone]);
-
-  if (!visible) return null;
+const BootLine = ({ text, color }) => {
   if (!text) return <div className="h-3" />;
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, x: -8 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.15 }}
@@ -338,7 +321,7 @@ const BootLine = ({ text, color, delay, onDone }) => {
       style={{ color }}
     >
       {text}
-    </motion.div>
+    </m.div>
   );
 };
 
@@ -367,8 +350,48 @@ const OutputEntry = ({ entry }) => {
   return null;
 };
 
+/* ─── Animated heading (own state, so terminal updates don't re-render it) ─── */
+const Intro = memo(function Intro() {
+  const [nameText] = useScrambleText('Sharath Sunil', true, 25);
+  const [tagText, tagDone] = useScrambleText(
+    'Cybersecurity | Software Engineer | Human Being',
+    true,
+    15
+  );
+
+  return (
+    <>
+      {/* Name with scramble effect */}
+      <m.h1
+        initial={{ x: -100, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ duration: 1.5, delay: 0 }}
+        className="pb-4 text-4xl font-thin tracking-tight lg:mt-16 lg:text-6xl glitch font-mono"
+        data-text={nameText}
+      >
+        {nameText}
+        <span className="animate-blink text-neon-green">_</span>
+      </m.h1>
+
+      {/* Tagline with scramble */}
+      <m.div
+        initial={{ x: -100, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ duration: 1.5, delay: 0.3 }}
+        className="pb-2 text-[18px] lg:text-[20px] text-center lg:text-left font-mono"
+      >
+        <span className="bg-gradient-to-r from-neon-green via-neon-cyan to-neon-purple bg-clip-text text-transparent font-bold">
+          {tagText}
+        </span>
+        {!tagDone && <span className="animate-blink text-neon-cyan">|</span>}
+      </m.div>
+    </>
+  );
+});
+
 /* ─── Main Interactive Terminal ─── */
 const InteractiveTerminal = ({ title }) => {
+  useTitle(`Sharath Sunil | ${title}`);
   const [booting, setBooting] = useState(true);
   const [bootIndex, setBootIndex] = useState(0);
   const [history, setHistory] = useState([]);
@@ -380,13 +403,6 @@ const InteractiveTerminal = ({ title }) => {
   const inputRef = useRef(null);
   const scrollRef = useRef(null);
   const navigate = useNavigate();
-
-  const [nameText] = useScrambleText('Sharath Sunil', true, 25);
-  const [tagText, tagDone] = useScrambleText(
-    'Cybersecurity | Software Engineer | Human Being',
-    true,
-    15
-  );
 
   // Auto-scroll to bottom
   const scrollToBottom = useCallback(() => {
@@ -519,42 +535,14 @@ const InteractiveTerminal = ({ title }) => {
 
   return (
     <div className="border-b border-neon-green/20 pb-4 lg:mb-30">
-      <Helmet>
-        <title>Sharath Sunil | {title}</title>
-      </Helmet>
-
       <div className="flex flex-wrap">
         {/* Left — Terminal */}
         <div className="w-full lg:w-1/2">
           <div className="flex flex-col items-center lg:items-start">
-
-            {/* Name with scramble effect */}
-            <motion.h1
-              initial={{ x: -100, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 1.5, delay: 0 }}
-              className="pb-4 text-4xl font-thin tracking-tight lg:mt-16 lg:text-6xl glitch font-mono"
-              data-text={nameText}
-            >
-              {nameText}
-              <span className="animate-blink text-neon-green">_</span>
-            </motion.h1>
-
-            {/* Tagline with scramble */}
-            <motion.div
-              initial={{ x: -100, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 1.5, delay: 0.3 }}
-              className="pb-2 text-[18px] lg:text-[20px] text-center lg:text-left font-mono"
-            >
-              <span className="bg-gradient-to-r from-neon-green via-neon-cyan to-neon-purple bg-clip-text text-transparent font-bold">
-                {tagText}
-              </span>
-              {!tagDone && <span className="animate-blink text-neon-cyan">|</span>}
-            </motion.div>
+            <Intro />
 
             {/* Interactive Terminal Card */}
-            <motion.div
+            <m.div
               initial={{ x: -100, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               transition={{ duration: 1.5, delay: 0.6 }}
@@ -585,7 +573,7 @@ const InteractiveTerminal = ({ title }) => {
                 {booting && (
                   <div className="space-y-1">
                     {BOOT_LINES.slice(0, bootIndex).map((line, i) => (
-                      <BootLine key={i} text={line.text} color={line.color} delay={0} />
+                      <BootLine key={i} text={line.text} color={line.color} />
                     ))}
                     <span className="inline-block w-2 h-4 bg-neon-green animate-blink" />
                   </div>
@@ -629,38 +617,38 @@ const InteractiveTerminal = ({ title }) => {
 
               {/* Animated border glow — circuit trace effect */}
               <div className="absolute inset-0 rounded-lg pointer-events-none overflow-hidden">
-                <motion.div
+                <m.div
                   className="absolute w-20 h-[1px]"
                   style={{ background: 'linear-gradient(90deg, transparent, #00ff41, transparent)', top: 0, left: 0 }}
                   animate={{ left: ['-80px', 'calc(100% + 80px)'] }}
                   transition={{ duration: 3, repeat: Infinity, ease: 'linear', repeatDelay: 2 }}
                 />
-                <motion.div
+                <m.div
                   className="absolute w-[1px] h-20"
                   style={{ background: 'linear-gradient(180deg, transparent, #00d4ff, transparent)', top: 0, right: 0 }}
                   animate={{ top: ['-80px', 'calc(100% + 80px)'] }}
                   transition={{ duration: 3, repeat: Infinity, ease: 'linear', repeatDelay: 2, delay: 1.5 }}
                 />
-                <motion.div
+                <m.div
                   className="absolute w-20 h-[1px]"
                   style={{ background: 'linear-gradient(90deg, transparent, #b967ff, transparent)', bottom: 0, right: 0 }}
                   animate={{ right: ['-80px', 'calc(100% + 80px)'] }}
                   transition={{ duration: 3, repeat: Infinity, ease: 'linear', repeatDelay: 2, delay: 3 }}
                 />
-                <motion.div
+                <m.div
                   className="absolute w-[1px] h-20"
                   style={{ background: 'linear-gradient(180deg, transparent, #00ff41, transparent)', bottom: 0, left: 0 }}
                   animate={{ bottom: ['-80px', 'calc(100% + 80px)'] }}
                   transition={{ duration: 3, repeat: Infinity, ease: 'linear', repeatDelay: 2, delay: 4.5 }}
                 />
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </div>
 
         {/* Right — Profile Image */}
         <div className="w-full lg:w-1/2 lg:p-8 m-auto">
-          <motion.div
+          <m.div
             initial={{ x: 100, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ duration: 1, delay: 1.0 }}
@@ -669,11 +657,14 @@ const InteractiveTerminal = ({ title }) => {
             <div className="absolute -inset-1 bg-gradient-to-r from-neon-green via-neon-cyan to-neon-purple rounded-lg opacity-30 group-hover:opacity-60 blur-sm transition-opacity duration-500" />
             <img
               src={profilePic}
+              width={600}
+              height={800}
               alt="Sharath Sunil, Cybersecurity Analyst and Full-Stack Developer"
-              className="relative max-w-xs max-h-120 object-contain rounded-lg border border-neon-green/30"
+              className="relative max-w-xs object-contain rounded-lg border border-neon-green/30"
               loading="lazy"
+              decoding="async"
             />
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </div>

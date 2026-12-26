@@ -1,5 +1,4 @@
-/* TailwindCSS util classes */
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+/* Fonts are loaded from index.html (preconnect + stylesheet), not @import: avoids a serial CSS round-trip */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -82,39 +81,6 @@ body {
   text-shadow: 0 0 7px #00d4ff, 0 0 20px rgba(0, 212, 255, 0.5);
 }
 
-.neon-text-purple {
-  color: #b967ff;
-  text-shadow: 0 0 7px #b967ff, 0 0 20px rgba(185, 103, 255, 0.5);
-}
-
-/* Neon border glow */
-.neon-border-green {
-  border-color: #00ff41;
-  box-shadow: 0 0 5px rgba(0, 255, 65, 0.3), inset 0 0 5px rgba(0, 255, 65, 0.1);
-}
-
-.neon-border-cyan {
-  border-color: #00d4ff;
-  box-shadow: 0 0 5px rgba(0, 212, 255, 0.3), inset 0 0 5px rgba(0, 212, 255, 0.1);
-}
-
-.neon-border-purple {
-  border-color: #b967ff;
-  box-shadow: 0 0 5px rgba(185, 103, 255, 0.3), inset 0 0 5px rgba(185, 103, 255, 0.1);
-}
-
-/* Terminal cursor blink */
-.cursor-blink::after {
-  content: '\2588';
-  animation: blink 1s step-end infinite;
-  color: #00ff41;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
 /* Scan line overlay */
 .scan-lines::before {
   content: '';
@@ -139,7 +105,7 @@ body {
   background: rgba(10, 10, 15, 0.8);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(0, 255, 65, 0.15);
-  transition: all 0.3s ease;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .cyber-card:hover {
@@ -147,25 +113,9 @@ body {
   box-shadow: 0 0 15px rgba(0, 255, 65, 0.15), inset 0 0 15px rgba(0, 255, 65, 0.05);
 }
 
-/* Screen reader only */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .glitch:before,
   .glitch:after {
-    animation: none;
-  }
-  .cursor-blink::after {
     animation: none;
   }
 }

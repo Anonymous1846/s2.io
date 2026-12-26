@@ -1,8 +1,7 @@
-import React, { useState, useRef } from 'react';
-import { Helmet } from 'react-helmet';
-import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
-
+import { useState, useRef, useEffect } from 'react';
+import { m, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import { EXPERIENCE } from '../constants';
+import useTitle from '../hooks/useTitle';
 
 /* ── Accent color cycling ── */
 const ACCENT_COLORS = [
@@ -17,7 +16,7 @@ const ExpandedCard = ({ exp, index, onClose }) => {
   const bullets = Array.isArray(exp.description) ? exp.description : [exp.description];
 
   return (
-    <motion.div
+    <m.div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -29,7 +28,7 @@ const ExpandedCard = ({ exp, index, onClose }) => {
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
 
       {/* Modal content */}
-      <motion.div
+      <m.div
         className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-lg"
         style={{
           background: `linear-gradient(160deg, ${accent.hex}08, rgba(10, 10, 15, 0.95))`,
@@ -136,7 +135,7 @@ const ExpandedCard = ({ exp, index, onClose }) => {
           </h4>
           <ul className="space-y-3 mb-8 list-none">
             {bullets.map((item, i) => (
-              <motion.li
+              <m.li
                 key={i}
                 className="flex items-start gap-3 text-sm md:text-base text-gray-300 leading-relaxed"
                 initial={{ opacity: 0, x: -10 }}
@@ -145,7 +144,7 @@ const ExpandedCard = ({ exp, index, onClose }) => {
               >
                 <span style={{ color: accent.hex }} className="mt-1.5 text-xs">▸</span>
                 <span>{item}</span>
-              </motion.li>
+              </m.li>
             ))}
           </ul>
 
@@ -158,7 +157,7 @@ const ExpandedCard = ({ exp, index, onClose }) => {
           </h4>
           <div className="flex flex-wrap gap-2">
             {exp.tech.map((tech, i) => (
-              <motion.span
+              <m.span
                 key={i}
                 className="font-mono text-xs px-3 py-1.5 rounded cursor-default"
                 style={{
@@ -171,26 +170,13 @@ const ExpandedCard = ({ exp, index, onClose }) => {
                 transition={{ delay: 0.3 + i * 0.05 }}
               >
                 {tech}
-              </motion.span>
+              </m.span>
             ))}
           </div>
 
-          {/* Link if available */}
-          {exp.url && (
-            <a
-              href={exp.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 font-mono text-sm mt-6 hover:text-white transition-colors"
-              style={{ color: accent.hex }}
-            >
-              <span className="opacity-50">{'>'}</span>
-              Read more →
-            </a>
-          )}
         </div>
-      </motion.div>
-    </motion.div>
+      </m.div>
+    </m.div>
   );
 };
 
@@ -200,7 +186,7 @@ const ExperienceCard = ({ exp, index, isVisible, shouldReduceMotion, onExpand })
   const delay = index * 0.15;
 
   return (
-    <motion.div
+    <m.div
       initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 60, scale: 0.93 }}
       animate={
         isVisible
@@ -312,28 +298,29 @@ const ExperienceCard = ({ exp, index, isVisible, shouldReduceMotion, onExpand })
             style={{ color: accent.hex, opacity: 0.5 }}
           >
             <span>{'>'} CLICK_TO_EXPAND</span>
-            <motion.span
+            <m.span
               animate={{ x: [0, 4, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
             >
               ▸
-            </motion.span>
+            </m.span>
           </div>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 };
 
 /* ── Main Experience section ── */
 const Experience = () => {
+  useTitle('Sharath Sunil | Work Experience');
   const shouldReduceMotion = useReducedMotion();
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: '-80px' });
   const [expandedIndex, setExpandedIndex] = useState(null);
 
   // Close on Escape key
-  React.useEffect(() => {
+  useEffect(() => {
     const handleKey = (e) => {
       if (e.key === 'Escape') setExpandedIndex(null);
     };
@@ -349,12 +336,8 @@ const Experience = () => {
 
   return (
     <div className="relative max-w-6xl mx-auto pb-16" ref={sectionRef}>
-      <Helmet>
-        <title>Sharath Sunil | Experience</title>
-      </Helmet>
-
       {/* Section header */}
-      <motion.div
+      <m.div
         className="mb-14 text-center"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -373,7 +356,7 @@ const Experience = () => {
         <p className="font-mono text-xs text-gray-600 mt-3">
           $ cat /var/log/career.log | {'>'} click a card to expand
         </p>
-      </motion.div>
+      </m.div>
 
       {/* Card grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -401,7 +384,7 @@ const Experience = () => {
       </AnimatePresence>
 
       {/* Bottom status */}
-      <motion.div
+      <m.div
         className="flex justify-center mt-12"
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -412,7 +395,7 @@ const Experience = () => {
           <span className="w-2 h-2 rounded-full bg-neon-green animate-pulse-neon" />
           Currently active
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 };

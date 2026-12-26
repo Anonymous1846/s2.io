@@ -8,56 +8,28 @@ I'm always looking for opportunities to expand my knowledge and skills, ensuring
 export const PROJECTS = [
   {
     title:
-      "Computational Drug Discovery For Blood Cancer Classification using Deep Convolutional Neural Network",
-    description: `I've developed a novel approach to improve multi-class blood cancer detection and treatment. By combining deep CNN learning algorithms with REST API, my system accurately predicts cancer subtypes, enabling early detection and timely interventions. A user-friendly chatbot interface integrates with a drug discovery module, identifying personalized treatment options.
-        This innovative approach has the potential to significantly improve blood cancer outcomes, ultimately saving lives.`,
-    url: "https://ieeexplore.ieee.org/document/10353278",
-    tech: [
-      "Python3",
-      "Flask",
-      "REST API",
-      "JavaScript",
-      "TensorFlow",
-      "sklearn",
-      "Keras",
-    ],
-    type: "paper",
-    venue: "IEEE ICCCNT 2023",
-  },
-  {
-    title:
-      "An Effective Approach for Classifying Acute Lymphoblastic Leukemia Using Hybrid Hierarchical Classifiers",
-    description: `I've developed a novel approach to improve binary blood cancer detection and treatment. By combining deep CNN learning algorithms with REST API, my system accurately predicts cancer subtypes.
-        This innovative approach has the potential to significantly improve blood cancer outcomes, ultimately saving lives.`,
-    url: "https://link.springer.com/chapter/10.1007/978-981-19-0745-6_3",
-    tech: ["Python3", "Flask", "JavaScript", "TensorFlow", "sklearn"],
-    type: "paper",
-    venue: "Springer 2022",
-  },
-  {
-    title:
-      "An Effective Approach for Classifying Acute Lymphoblastic Leukemia Using Hybrid Hierarchical Classifiers",
-    description: `Traditional manual testing methods were time-consuming and prone to errors, but automated systems have improved the process. Building on previous research, I've developed a novel approach using Hybrid
-        Hierarchical Classifiers to classify cancer cells with improved accuracy, addressing the limitations of existing systems.`,
-    url: "https://link.springer.com/chapter/10.1007/978-3-030-81462-5_14",
-    tech: ["OpenCV", "Python3", "sklearn", "Matplotlib", "sckit-learn"],
-    type: "paper",
-    venue: "Springer 2021",
-  },
-  {
-    title:
       "JVM Observatory - Runtime Profiling & Memory Leak Detection Framework",
     description: `Built a JVM observability platform using a JVMTI native agent (C++) with a lock-free SPSC ring buffer to capture allocation, GC lifecycle, and thread events with near-zero overhead (~5% runtime overhead), avoiding heap allocations in callbacks; designed a Kafka-based telemetry pipeline to stream allocation samples and GC metrics from instrumented JVMs to a centralized analysis service handling high-frequency events without blocking application threads; implemented bytecode instrumentation using ByteBuddy to intercept constructor calls and stream allocation stack traces into a concurrent tracking engine using ConcurrentHashMap and LongAdder; and exposed profiling insights via a Spring Boot REST API with a React dashboard for heap timelines, GC analysis, and leak detection, optimized for low latency and minimal GC interference.`,
     url: "https://github.com/Anonymous1846/JVM-Observatory-Runtime-Profiling-Memory-Leak-Detection-Framework",
     tech: ["Java", "Spring Boot", "Python3", "C++", "Kafka", "React"],
-    type: "project",
   },
   {
     title: "Threat Intelligence & Vulnerability Intelligence Platform",
     description: `Architected and built a distributed vulnerability intelligence platform processing 10M+ host scan records with sub-second query latency using optimized Elasticsearch pipelines, featuring a high-throughput asynchronous scan engine in Python (asyncio, raw SYN scanning) for large CIDR ranges, a Java-based CVE correlation service integrating NVD feeds with live host data to generate alerts via ActiveMQ, a distributed scan coordination system using leader election and consistent hashing to eliminate duplicate scans, and a real-time threat intelligence dashboard built with React, WebSockets, and Elasticsearch for interactive analysis of vulnerabilities and scan telemetry.`,
     url: "https://github.com/sharathsunil",
     tech: ["Java", "Spring Boot", "Python3", "Elasticsearch", "Kafka", "React"],
-    type: "project",
+  },
+  {
+    title: "Optimus: Attack Path Analysis Platform",
+    description: `Attack path analysis platform that ingests scan data from Nmap, Nessus, Burp Suite, Semgrep and BloodHound into a Neo4j property graph (with an in-memory fallback). It correlates findings across network, web API, application and identity layers to surface exploit chains from external entry points to high-value assets, ranks remediation by graph chokepoints instead of raw CVSS, enriches CVEs through NVD and maps paths to MITRE ATT&CK. A what-if sandbox lets teams simulate a patch and check whether the target is secured.`,
+    url: "https://github.com/Anonymous1846/Optimus",
+    tech: ["Python", "FastAPI", "Neo4j", "React", "TypeScript", "React Flow", "NVD API", "MITRE ATT&CK"],
+  },
+  {
+    title: "ShockWave: GraphQL API Security Testing Framework",
+    description: `Open-source command-line framework for automated GraphQL API security testing, built for education and authorized, defensive testing. It covers authorization bypass (IDOR/BOLA) with multi-role access-control matrices and cross-user response diffing, plus subscription (WebSocket) security, injection, denial of service, rate-limit bypass, schema drift and engine fingerprinting. It emits SARIF and exit codes for CI pipelines and was benchmarked against common open-source GraphQL scanners on Damn Vulnerable GraphQL App.`,
+    url: "https://github.com/Anonymous1846/ShockWave",
+    tech: ["Python", "GraphQL", "CLI", "SARIF", "CI/CD"],
   },
 ];
 
