@@ -56,7 +56,7 @@ const Navbar = () => {
               <a
                 target="_blank"
                 rel="noopener noreferrer"
-                href="/Sharath_Sunil.pdf"
+                href="/resume"
                 className="relative inline-flex items-center px-5 py-2 font-mono text-sm text-neon-green border border-neon-green/50 rounded hover:bg-neon-green/10 hover:shadow-neon-green transition-all duration-300"
               >
                 <span className="mr-2">[</span>Resume<span className="ml-2">]</span>
@@ -97,7 +97,7 @@ const Navbar = () => {
               className="absolute top-16 right-4 w-56 cyber-card rounded-lg py-2 z-50 border border-neon-green/30"
             >
               <li className="px-4 py-3 hover:bg-neon-green/5 border-b border-neon-green/10">
-                <a target="_blank" rel="noopener noreferrer" href="/Sharath_Sunil.pdf" className="font-mono text-sm text-neon-green hover:text-neon-cyan">
+                <a target="_blank" rel="noopener noreferrer" href="/resume" className="font-mono text-sm text-neon-green hover:text-neon-cyan">
                   [ Resume ]
                 </a>
               </li>
