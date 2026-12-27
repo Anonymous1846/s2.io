@@ -10,11 +10,10 @@
       ]
     }
   ],
-  "redirects": [
+  "rewrites": [
     {
       "source": "/resume",
-      "destination": "https://github.com/Anonymous1846/s2.io/releases/download/resume-latest/Sharath_Sunil_Resume.pdf",
-      "permanent": false
+      "destination": "/resume.pdf"
     }
   ]
 }

@@ -50,4 +50,5 @@ jobs:
           test -f dist/projects/index.html
           grep -q 'http-equiv="Content-Security-Policy"' dist/index.html
           grep -q 'noindex' dist/404.html
+          test -s dist/resume.pdf
           test ! -e dist/Sharath_Sunil.pdf
